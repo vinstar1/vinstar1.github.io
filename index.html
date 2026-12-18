@@ -1,203 +1,451 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>创新研习社's Blog</title><meta name="author" content="创新研习社"><meta name="copyright" content="创新研习社"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website">
-<meta property="og:title" content="创新研习社&#39;s Blog">
-<meta property="og:url" content="https://wanstar.top/index.html">
-<meta property="og:site_name" content="创新研习社&#39;s Blog">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://wanstar.top/img/237935975.jpeg">
-<meta property="article:author" content="创新研习社">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://wanstar.top/img/237935975.jpeg"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "创新研习社's Blog",
-  "alternateName": [
-    "wanstar.top"
-  ],
-  "url": "https://wanstar.top/"
-}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://wanstar.top/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创新研习社 — 个人作品与思考集</title>
+  <meta name="description" content="创新研习社（vinstar1）的个人博客与作品展示页：汇集 AI 交互实验工具、3D 可视化应用，以及 B 端产品、零售数字化与数据分析的深度思考文章。">
+  <meta name="author" content="创新研习社">
+  <meta name="theme-color" content="#faf9f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="创新研习社 — 个人作品与思考集">
+  <meta property="og:description" content="AI 交互实验工具、3D 可视化应用，以及产品、零售数字化与数据分析思考。">
+  <meta property="og:image" content="/img/237935975.jpeg">
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css">
+</head>
+<body>
 
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'wanstar\'s Blog',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><meta name="generator" content="Hexo 8.1.1"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/237935975.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/MFU230306/"><i class="fa-fw fas fa-heartbeat"></i><span> Anatomy App</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">创新研习社's Blog</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/MFU230306/"><i class="fa-fw fas fa-heartbeat"></i><span> Anatomy App</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">创新研习社's Blog</h1></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/03/30/2026-03-30-rednote-cover-generator/" title="小红书爆款封面生成引擎">小红书爆款封面生成引擎</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-03-30T02:47:00.000Z" title="发表于 2026-03-30 10:47:00">2026-03-30</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></span></div><div class="content">   window.location.replace("/custom_pages/rednote.html");    </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/03/19/2026-03-19-xiaomi-mimo-tts-studio/" title="Xiaomi MiMo V2.5 语音合成实验室：多模型对比试听">Xiaomi MiMo V2.5 语音合成实验室：多模型对比试听</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-03-19T05:30:00.000Z" title="发表于 2026-03-19 13:30:00">2026-03-19</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/">技术分享</a></span></div><div class="content">小米近期升级了 MiMo-V2.5-TTS 系列语音合成模型。新版支持预置精品音色、文本设计音色、音色复刻三种路径。为了方便大家体验，我把在线实验室升级为多模型对比模式，可以一次生成两路语音并排试听。 🚀 立即体验 MiMo TTS你可以在下方文本框中输入任何想要合成的文...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/13/2026-02-13-woshipm/" title="woshipm">woshipm</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-13T09:20:00.000Z" title="发表于 2026-02-13 17:20:00">2026-02-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E4%BD%9C%E8%80%85%E4%B8%93%E6%A0%8F/">作者专栏</a></span></div><div class="content"> 作者主页：https://www.woshipm.com/u/168852  目录 关于B端产品开发项目的「复盘思考」 零售行业数字化升级：最全面完整的企业微信实践干货 微信小程序「门店快送」服务-内测体验 5个基本沟通原则，快速提升沟通能力 数据分析：详解2种常见的分析...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/13/2026-02-13-xiaobawang-game-console/" title="小霸王游戏机">小霸王游戏机</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-13T09:00:00.000Z" title="发表于 2026-02-13 17:00:00">2026-02-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a></span></div><div class="content">   window.location.replace("/custom_pages/games.html");    </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/01/01/2026-01-01-multimodal-arena/" title="Multimodal Arena">Multimodal Arena</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-01-01T04:00:00.000Z" title="发表于 2026-01-01 12:00:00">2026-01-01</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></span></div><div class="content">这是一个用于对比多模态大模型（支持图片 &#x2F; 视频 &#x2F; PDF）的在线小工具，你可以：  上传图片、视频或 PDF，或直接粘贴链接 并排选择多个模型（如通义千问 Qwen、OpenAI 等） 输入统一的 Prompt，对比不同模型的识别与理解能力  👉 ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/12/29/2025-12-29-life-compass/" title="Life Compass">Life Compass</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-12-29T11:00:00.000Z" title="发表于 2025-12-29 19:00:00">2025-12-29</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></span></div><div class="content">Life Compass（AI 人生罗盘） 是一个帮你梳理当前人生阶段、痛点与愿景的交互式小工具。 你可以在页面中：  选择年龄阶段、资产状况、家庭&#x2F;情感状态 勾选当前最大的痛点与最渴望的人生愿景 评估自己的主观幸福指数  点击生成后，AI 会输出一份包含：  �...</div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/237935975.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">创新研习社</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/vinstar1"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/vinstar1" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/img/wechat_qr.png" target="_blank" title="WeChat"><i class="fab fa-weixin" style="color: #1aad19;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/30/2026-03-30-rednote-cover-generator/" title="小红书爆款封面生成引擎">小红书爆款封面生成引擎</a><time datetime="2026-03-30T02:47:00.000Z" title="发表于 2026-03-30 10:47:00">2026-03-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/19/2026-03-19-xiaomi-mimo-tts-studio/" title="Xiaomi MiMo V2.5 语音合成实验室：多模型对比试听">Xiaomi MiMo V2.5 语音合成实验室：多模型对比试听</a><time datetime="2026-03-19T05:30:00.000Z" title="发表于 2026-03-19 13:30:00">2026-03-19</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/13/2026-02-13-woshipm/" title="woshipm">woshipm</a><time datetime="2026-02-13T09:20:00.000Z" title="发表于 2026-02-13 17:20:00">2026-02-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/13/2026-02-13-xiaobawang-game-console/" title="小霸王游戏机">小霸王游戏机</a><time datetime="2026-02-13T09:00:00.000Z" title="发表于 2026-02-13 17:00:00">2026-02-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/01/01/2026-01-01-multimodal-arena/" title="Multimodal Arena">Multimodal Arena</a><time datetime="2026-01-01T04:00:00.000Z" title="发表于 2026-01-01 12:00:00">2026-01-01</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>分类</span>
-            
-          </div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E4%BD%9C%E8%80%85%E4%B8%93%E6%A0%8F/"><span class="card-category-list-name">作者专栏</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%B7%A5%E5%85%B7/"><span class="card-category-list-name">工具</span><span class="card-category-list-count">3</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/"><span class="card-category-list-name">技术分享</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%B8%B8%E6%88%8F/"><span class="card-category-list-name">游戏</span><span class="card-category-list-count">1</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/" style="font-size: 1.1em; color: #999">多模态</a> <a href="/tags/%E5%B0%8F%E9%9C%B8%E7%8E%8B/" style="font-size: 1.1em; color: #999">小霸王</a> <a href="/tags/%E8%87%AA%E6%88%91%E8%AF%84%E4%BC%B0/" style="font-size: 1.1em; color: #999">自我评估</a> <a href="/tags/AI/" style="font-size: 1.1em; color: #999">AI</a> <a href="/tags/%E6%B8%B8%E6%88%8F%E5%90%88%E9%9B%86/" style="font-size: 1.1em; color: #999">游戏合集</a> <a href="/tags/TTS/" style="font-size: 1.1em; color: #999">TTS</a> <a href="/tags/%E8%AF%AD%E9%9F%B3%E5%90%88%E6%88%90/" style="font-size: 1.1em; color: #999">语音合成</a> <a href="/tags/%E5%B0%81%E9%9D%A2%E7%94%9F%E6%88%90/" style="font-size: 1.1em; color: #999">封面生成</a> <a href="/tags/%E5%B0%8F%E7%BA%A2%E4%B9%A6/" style="font-size: 1.1em; color: #999">小红书</a> <a href="/tags/Xiaomi/" style="font-size: 1.1em; color: #999">Xiaomi</a> <a href="/tags/%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/" style="font-size: 1.1em; color: #999">模型对比</a> <a href="/tags/MiMo/" style="font-size: 1.1em; color: #999">MiMo</a> <a href="/tags/%E4%BA%BA%E7%94%9F%E8%A7%84%E5%88%92/" style="font-size: 1.1em; color: #999">人生规划</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline">
-      <i class="fas fa-archive"></i>
-      <span>归档</span>
-      
+  <!-- Sticky Minimalist Header -->
+  <header class="sitebar" id="sitebar">
+    <div class="sh-row">
+      <a class="sh-brand" href="#overview" aria-label="创新研习社首页">
+        <span class="sh-mark" aria-hidden="true">C\</span>
+        <span>创新研习社</span>
+      </a>
+      <nav class="sh-nav" aria-label="主导航">
+        <a href="#overview" class="is-active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>概览</span>
+        </a>
+        <a href="#works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>作品</span>
+        </a>
+        <a href="#writing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4.5"/></svg>
+          <span>文章</span>
+        </a>
+        <a href="#about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <span>关于</span>
+        </a>
+        <a href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          <span>联系</span>
+        </a>
+      </nav>
     </div>
-  
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/03/">
-            <span class="card-archive-list-date">
-              三月 2026
-            </span>
-            <span class="card-archive-list-count">2</span>
+  </header>
+
+  <main>
+    <!-- Hero — Full-Viewport Editorial Statement Wall -->
+    <section class="hero-wall" id="overview" aria-label="个人宣言">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-stage">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>个人作品展示与写作归档 · vinstar1.github.io</span>
+        </div>
+
+        <blockquote class="hero-quote" id="hero-quote">
+          “复盘是把零散经验沉淀为可迁移方法论的唯一路径，而亲手做出工具，是验证思考最好的方式。”
+        </blockquote>
+        <div class="hero-attr" id="hero-attr">创新研习社 · 产品实践与 AI 工具实验</div>
+
+        <div class="hero-quick-links">
+          <a class="hero-pill" href="#works">探索 7 个交互作品 ↓</a>
+          <a class="hero-pill" href="#writing">阅读 9 篇深度文章 ↓</a>
+          <button type="button" class="hero-pill" data-open-wechat>微信联系</button>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-meta-left">EST. 2017 — 2026 · SHANGHAI / REMOTE</div>
+
+        <a class="hero-scroll-btn" href="#works" aria-label="向下滚动浏览作品">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M6 13l6 6 6-6"/>
+          </svg>
+        </a>
+
+        <div class="hero-pager">
+          <button type="button" class="fuse-btn" id="hero-pause" aria-label="暂停轮播">
+            <svg class="fuse-ring" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="fuse-track" cx="16" cy="16" r="14"/>
+              <circle class="fuse-progress" id="fuse-progress" cx="16" cy="16" r="14"/>
+            </svg>
+            <svg class="fuse-icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="12.5" y="11" width="2.2" height="10" rx="1" fill="currentColor"></rect>
+              <rect x="17.3" y="11" width="2.2" height="10" rx="1" fill="currentColor"></rect>
+            </svg>
+          </button>
+          <button type="button" class="pager-arrow" id="hero-prev" aria-label="上一句">&lsaquo;</button>
+          <span id="hero-counter">1 / 5</span>
+          <button type="button" class="pager-arrow" id="hero-next" aria-label="下一句">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Selected Interactive Works -->
+    <section class="section-band" id="works">
+      <div class="find">
+        <div class="find-copy">
+          <div class="sec-num">01</div>
+          <h2>把好奇心做成可交互的小工具与实验室。</h2>
+
+          <!-- Stacked Card Deck -->
+          <div class="deck-wrap" id="works-deck">
+            <div class="deck">
+              <figure class="deck-card" tabindex="0" role="group" aria-label="精选作品卡片，点击切换下一项">
+                <div>
+                  <div class="deck-card-tag">
+                    <span class="deck-dot-accent" data-deck-accent aria-hidden="true"></span>
+                    <span data-deck-tag>2026 · AI 内容工具</span>
+                  </div>
+                  <h3 class="deck-quote" data-deck-quote style="margin-top: 14px;">小红书爆款封面生成引擎</h3>
+                  <p class="deck-sub" data-deck-sub>面向内容创作者的视觉封面工作台，一键切换多种编辑风格排版与配色，实时导出高清封面图。</p>
+                </div>
+                <div class="deck-foot">
+                  <span data-deck-meta>HTML5 Canvas · 即开即用</span>
+                  <a class="deck-link" data-deck-link href="/custom_pages/rednote.html">打开工具 ↗</a>
+                </div>
+              </figure>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="pager-arrow" data-deck-prev aria-label="上一个作品">&lsaquo;</button>
+              <div class="deck-dots"></div>
+              <button type="button" class="pager-arrow" data-deck-next aria-label="下一个作品">&rsaquo;</button>
+            </div>
+          </div>
+
+          <p class="find-lede">
+            在产品规划与业务落地之外，我习惯用代码快速验证想法——从多模态大模型评测、语音合成对比实验室，到 3D 人体筋膜检索与财务测算工具。
+          </p>
+          <p class="find-muted">
+            点击上方卡片叠可快速切换 5 个代表性实验，右侧的点阵图谱会同步高亮对应节点；下方则收录了全部可直接在线体验的 7 个静态应用。
+          </p>
+
+          <div class="rm-links">
+            <a class="rm-link" href="#works-all">浏览全部 7 个作品 ↓</a>
+            <a class="rm-link" href="https://github.com/vinstar1" target="_blank" rel="noopener">GitHub 源码主页 ↗</a>
+          </div>
+        </div>
+
+        <div class="find-ill">
+          <div class="ill-frame">
+            <canvas class="ill-canvas" id="works-canvas" aria-label="交互作品点阵分布图"></canvas>
+            <div class="ill-caption">
+              <span>FIG 01 · INTERACTIVE LABS</span>
+              <span>2025 — 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Works Index -->
+      <div class="works-index" id="works-all">
+        <div class="sub-kicker">
+          <h3>全部在线作品目录</h3>
+          <span>07 LIVE PROJECTS</span>
+        </div>
+
+        <div class="works-grid">
+          <a class="work-row" href="/custom_pages/rednote.html">
+            <div>
+              <div class="work-row-meta">
+                <span>2026.03</span>
+                <span class="work-badge is-green">内容工具</span>
+              </div>
+              <h4 class="work-row-title">小红书爆款封面生成引擎</h4>
+              <p class="work-row-desc">多风格封面模板、实时排版微调与高清一键导出，为自媒体创作提效。</p>
+            </div>
+            <span class="work-row-arrow">打开 ↗</span>
           </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/02/">
-            <span class="card-archive-list-date">
-              二月 2026
-            </span>
-            <span class="card-archive-list-count">2</span>
+
+          <a class="work-row" href="/2026/03/19/2026-03-19-xiaomi-mimo-tts-studio/">
+            <div>
+              <div class="work-row-meta">
+                <span>2026.03</span>
+                <span class="work-badge is-blue">AI 语音</span>
+              </div>
+              <h4 class="work-row-title">Xiaomi MiMo V2.5 语音合成实验室</h4>
+              <p class="work-row-desc">多模型并排对比试听，支持预置音色、文本设计音色与开心/粤语/唱歌等风格调节。</p>
+            </div>
+            <span class="work-row-arrow">体验 ↗</span>
           </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/01/">
-            <span class="card-archive-list-date">
-              一月 2026
-            </span>
-            <span class="card-archive-list-count">1</span>
+
+          <a class="work-row" href="/MFU230306/">
+            <div>
+              <div class="work-row-meta">
+                <span>2026.03</span>
+                <span class="work-badge is-purple">3D 可视化</span>
+              </div>
+              <h4 class="work-row-title">MFU 人体筋膜与穴位 3D 检索平台</h4>
+              <p class="work-row-desc">基于 Three.js 渲染高精度肌肉模型，支持点击定位解剖数据与搜索穴位自动聚焦。</p>
+            </div>
+            <span class="work-row-arrow">进入 ↗</span>
           </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/12/">
-            <span class="card-archive-list-date">
-              十二月 2025
-            </span>
-            <span class="card-archive-list-count">1</span>
+
+          <a class="work-row" href="/custom_pages/Multimodal%20Arena.html">
+            <div>
+              <div class="work-row-meta">
+                <span>2026.01</span>
+                <span class="work-badge is-blue">模型评测</span>
+              </div>
+              <h4 class="work-row-title">Multimodal Arena 多模态对比台</h4>
+              <p class="work-row-desc">上传图片、视频或 PDF，使用统一 Prompt 并排对比 Qwen、OpenAI 等多模态模型效果。</p>
+            </div>
+            <span class="work-row-arrow">打开 ↗</span>
           </a>
-        </li>
-      
-    </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">6</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-07-13T12:37:05.785Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By wanstar</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.3"></script><script src="/js/main.js?v=5.5.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+
+          <a class="work-row" href="/custom_pages/life-compass.html">
+            <div>
+              <div class="work-row-meta">
+                <span>2025.12</span>
+                <span class="work-badge is-green">AI 诊断</span>
+              </div>
+              <h4 class="work-row-title">Life Compass AI 人生罗盘</h4>
+              <p class="work-row-desc">梳理人生阶段、痛点与愿景，自动生成现状诊断、破局三策与五年推演报告。</p>
+            </div>
+            <span class="work-row-arrow">启动 ↗</span>
+          </a>
+
+          <a class="work-row" href="/model3-calculator/">
+            <div>
+              <div class="work-row-meta">
+                <span>2026</span>
+                <span class="work-badge">财务测算</span>
+              </div>
+              <h4 class="work-row-title">特斯拉 Model 3 财务测算工具</h4>
+              <p class="work-row-desc">结合购车方案、分期利息、能耗与机会成本的可视化购车财务模拟器。</p>
+            </div>
+            <span class="work-row-arrow">测算 ↗</span>
+          </a>
+
+          <a class="work-row" href="/custom_pages/games.html">
+            <div>
+              <div class="work-row-meta">
+                <span>2026.02</span>
+                <span class="work-badge">复古游戏</span>
+              </div>
+              <h4 class="work-row-title">小霸王网页游戏机</h4>
+              <p class="work-row-desc">在浏览器里重温经典红白机手感与复古小游戏合集，随时开玩。</p>
+            </div>
+            <span class="work-row-arrow">开玩 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Essays & Writing Archive (Flipped 2-Column Editorial Layout) -->
+    <section class="section-band" id="writing">
+      <div class="find find--flip">
+        <div class="find-copy">
+          <div class="sec-num">02</div>
+          <h2>过往文章：B 端产品、零售数字化与数据分析复盘。</h2>
+          <p class="find-lede">
+            从 2017 年至今，我在「人人都是产品经理」专栏陆续沉淀了 9 篇深度长文，累计超过 27,700 字，记录从产品新人到牵头复杂 SCRM 定制化项目与零售数字化升级的一线思考。
+          </p>
+          <p class="find-muted">
+            所有文章均已重新排版为无干扰的暖纸阅读体验，点击任意标题即可在本站直接阅读完整正文，亦可跳转至原文专栏页面。
+          </p>
+          <div class="rm-links">
+            <a class="rm-link" href="https://www.woshipm.com/u/168852" target="_blank" rel="noopener">访问人人都是产品经理作者主页 ↗</a>
+          </div>
+        </div>
+
+        <div class="find-ill">
+          <div class="ill-frame">
+            <canvas class="ill-canvas" id="writing-canvas" aria-label="2017至2024年写作字数分布图"></canvas>
+            <div class="ill-caption">
+              <span>FIG 02 · WRITING ARCHIVE</span>
+              <span>9 ESSAYS · 27.7K WORDS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Article Archive -->
+      <div style="margin-top: var(--stack-l);">
+        <div class="sub-kicker">
+          <h3>文章归档</h3>
+          <span>按分类筛选</span>
+        </div>
+        <div class="filter-pills" id="article-filters" role="tablist" aria-label="文章分类筛选"></div>
+        <div class="article-list" id="article-list" aria-live="polite">
+          <p style="padding: 24px 0; color: var(--ink-3);">正在载入文章目录…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: About & Distilled Notes -->
+    <section class="section-band" id="about">
+      <div class="find">
+        <div class="find-copy">
+          <div class="sec-num">03</div>
+          <h2>关于创新研习社，以及我信奉的产品工作方式。</h2>
+
+          <div class="profile-card">
+            <img class="profile-avatar" src="/img/237935975.jpeg" alt="创新研习社头像">
+            <div>
+              <h3 class="profile-name">创新研习社 <span style="font-weight: 400; color: var(--ink-3); font-size: 14px;">/ vinstar1</span></h3>
+              <p class="profile-role">B 端产品实践者 · 零售数字化 &amp; CRM 观察者 · AI 独立工具构建者</p>
+            </div>
+          </div>
+
+          <p class="find-lede">
+            曾负责传统制造与零售企业的 SCRM 私有化定制、企业微信私域数字化转型与数据体系搭建；近两年将大量热情投入在 AI 应用与交互式小工具的快速原型实践中。
+          </p>
+          <p class="find-muted">
+            我相信好的数字作品应当像精良的印刷品一样克制、清晰、经得起细读——少一点花哨的装饰，多一点真正解决问题的思考与手感。
+          </p>
+
+          <div class="stat-strip">
+            <div>
+              <div class="stat-val">07</div>
+              <div class="stat-label">在线交互作品</div>
+            </div>
+            <div>
+              <div class="stat-val">09</div>
+              <div class="stat-label">深度专栏长文</div>
+            </div>
+            <div>
+              <div class="stat-val">27.7k</div>
+              <div class="stat-label">累计沉淀字数</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="find-ill" style="position: static;">
+          <div class="sub-kicker" style="margin-bottom: 18px;">
+            <h3>文章金句摘录</h3>
+            <span>点击卡片翻阅</span>
+          </div>
+          <div class="deck-wrap" id="notes-deck" style="margin: 0; max-width: 100%;">
+            <div class="deck">
+              <figure class="deck-card" tabindex="0" role="group" aria-label="思考摘录卡片，点击切换下一条">
+                <div>
+                  <div class="deck-card-tag">
+                    <span class="deck-dot-accent" data-deck-accent aria-hidden="true"></span>
+                    <span data-deck-tag>产品复盘 · 2024</span>
+                  </div>
+                  <blockquote class="deck-quote" data-deck-quote style="margin-top: 14px;"></blockquote>
+                  <p class="deck-sub" data-deck-sub></p>
+                </div>
+                <div class="deck-foot">
+                  <span data-deck-meta></span>
+                  <a class="deck-link" data-deck-link href="article.html?id=b-end-product-retrospective">阅读全文 →</a>
+                </div>
+              </figure>
+            </div>
+            <div class="deck-controls">
+              <button type="button" class="pager-arrow" data-deck-prev aria-label="上一条摘录">&lsaquo;</button>
+              <div class="deck-dots"></div>
+              <button type="button" class="pager-arrow" data-deck-next aria-label="下一条摘录">&rsaquo;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Contact CTA Band -->
+    <section class="cta-band" id="contact">
+      <div class="cta-inner">
+        <div class="sec-num" style="margin-bottom: 14px;">04</div>
+        <h2>欢迎交流产品、AI 工具或任何有趣的想法。</h2>
+        <p>
+          无论你对这里的某个交互实验感兴趣，还是想聊聊 B 端产品复盘、零售数字化与 AI 落地，都可以通过以下方式找到我。
+        </p>
+        <div class="cta-actions">
+          <button type="button" class="golink golink--solid" data-open-wechat>微信扫码联系</button>
+          <a class="golink" href="https://github.com/vinstar1" target="_blank" rel="noopener">GitHub · vinstar1 ↗</a>
+          <a class="golink" href="https://www.woshipm.com/u/168852" target="_blank" rel="noopener">人人都是产品经理 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Cream Footer (.sf) -->
+  <section class="sf" aria-label="站内快捷导航">
+    <div class="sf__row">
+      <div>
+        <p class="sf__say">持续构建，持续复盘，把每一次探索留在公开的页面上。</p>
+        <p class="sf__note">
+          本站基于纯静态 HTML / CSS / JavaScript 构建并托管于 GitHub Pages，视觉语言致敬现代编辑部排版与温润纸面质感。
+        </p>
+      </div>
+      <div class="sf__nav">
+        <a href="#works">交互作品集 <span>→</span></a>
+        <a href="#writing">产品与数据分析文章 <span>→</span></a>
+        <a href="https://github.com/vinstar1" target="_blank" rel="noopener">GitHub 主页 <span>→</span></a>
+        <a href="https://www.woshipm.com/u/168852" target="_blank" rel="noopener">人人都是产品经理专栏 <span>→</span></a>
+        <button type="button" data-open-wechat>添加微信交流 <span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- High-Contrast Dark Global Footer -->
+  <footer class="www-dark">
+    <div class="dark-grid">
+      <div>
+        <div class="dark-brand">C\ 创新研习社 · VINSTAR1</div>
+        <p class="dark-desc">
+          个人作品展示页与写作归档。收录 AI 交互实验、3D 可视化应用，以及 2017—2024 年间撰写的产品复盘与数据分析长文。
+        </p>
+      </div>
+      <div class="dark-col">
+        <h4>在线作品</h4>
+        <ul>
+          <li><a href="/custom_pages/rednote.html">小红书爆款封面生成引擎</a></li>
+          <li><a href="/2026/03/19/2026-03-19-xiaomi-mimo-tts-studio/">Xiaomi MiMo V2.5 语音实验室</a></li>
+          <li><a href="/MFU230306/">MFU 3D 筋膜与穴位检索平台</a></li>
+          <li><a href="/custom_pages/Multimodal%20Arena.html">Multimodal Arena 模型对比</a></li>
+          <li><a href="/custom_pages/life-compass.html">Life Compass AI 人生罗盘</a></li>
+          <li><a href="/model3-calculator/">Model 3 财务测算工具</a></li>
+        </ul>
+      </div>
+      <div class="dark-col">
+        <h4>联系方式与专栏</h4>
+        <ul>
+          <li><button type="button" data-open-wechat>微信二维码（点击查看）</button></li>
+          <li><a href="https://github.com/vinstar1" target="_blank" rel="noopener">GitHub (@vinstar1)</a></li>
+          <li><a href="https://www.woshipm.com/u/168852" target="_blank" rel="noopener">人人都是产品经理专栏</a></li>
+          <li><a href="#overview">回到页面顶部 ↑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dark-bottom">
+      <span>© 2025 — 2026 创新研习社 (vinstar1). All rights reserved.</span>
+      <span>Hosted on GitHub Pages · vinstar1.github.io</span>
+    </div>
+  </footer>
+
+  <!-- WeChat QR Modal -->
+  <div class="modal-backdrop" id="wechat-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-wechat aria-label="关闭弹窗">✕</button>
+      <h3 class="modal-title" id="wechat-modal-title">微信扫码联系</h3>
+      <p class="modal-sub">欢迎交流产品思考、AI 工具实验或合作想法</p>
+      <img class="modal-qr" src="/img/wechat_qr.png" alt="创新研习社微信二维码">
+      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-3);">创新研习社 · vinstar1</div>
+    </div>
+  </div>
+
+  <script src="/assets/js/editorial.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>文章阅读 — 创新研习社</title>
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/editorial.css">
+</head>
+<body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <header class="sitebar always-ruled" id="sitebar">
+    <div class="sh-row">
+      <a class="sh-brand" href="/">
+        <span class="sh-mark" aria-hidden="true">C\</span>
+        <span>创新研习社</span>
+      </a>
+      <nav class="sh-nav" aria-label="文章页导航">
+        <a href="/#overview"><span>概览</span></a>
+        <a href="/#works"><span>作品</span></a>
+        <a href="/#writing" class="is-active"><span>文章</span></a>
+        <a href="/#contact"><span>联系</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reader-shell">
+    <a class="reader-back" href="/#writing">← 返回全部文章</a>
+
+    <header class="reader-header">
+      <div class="reader-meta-top" id="reader-meta">正在加载文章…</div>
+      <h1 class="reader-title" id="reader-title">文章加载中</h1>
+      <div class="reader-tags" id="reader-tags"></div>
+    </header>
+
+    <div class="reader-layout">
+      <article class="prose" id="reader-body">
+        <p style="color: var(--ink-3);">请稍候，正在载入正文内容…</p>
+      </article>
+
+      <aside class="reader-toc" id="reader-toc" aria-label="文章目录">
+        <p class="reader-toc-title">On this page</p>
+        <ul id="toc-list"></ul>
+      </aside>
+    </div>
+
+    <nav class="reader-pager" id="reader-pager" aria-label="上一篇与下一篇"></nav>
+  </main>
+
+  <footer class="www-dark">
+    <div class="dark-bottom" style="padding-top: 0;">
+      <span>© 2025 — 2026 创新研习社 · vinstar1.github.io</span>
+      <a href="/#writing" style="color: var(--chalk-2);">返回文章列表 ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const progress = document.getElementById("read-progress");
+      const updateProgress = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (progress) progress.style.width = pct + "%";
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      fetch("/data/articles.json")
+        .then((r) => r.json())
+        .then((articles) => {
+          const idx = Math.max(0, articles.findIndex((a) => a.id === id));
+          const article = articles[idx] || articles[0];
+          if (!article) return;
+
+          document.title = `${article.title} — 创新研习社`;
+          document.getElementById("reader-title").textContent = article.title;
+          document.getElementById("reader-meta").innerHTML = `
+            <span>${article.date}</span>
+            <span>·</span>
+            <span>${article.category}</span>
+            <span>·</span>
+            <span>约 ${article.readMinutes} 分钟阅读（${article.charCount.toLocaleString()} 字）</span>
+            ${article.originalUrl ? `<span>·</span><a href="${article.originalUrl}" target="_blank" rel="noopener" style="text-decoration: underline;">原文链接 ↗</a>` : ""}
+          `;
+
+          document.getElementById("reader-tags").innerHTML = (article.tags || [])
+            .map((t) => `<span class="article-cat"># ${t}</span>`)
+            .join("");
+
+          const bodyEl = document.getElementById("reader-body");
+          bodyEl.innerHTML = article.contentHtml;
+          bodyEl.querySelectorAll("img").forEach((img) => {
+            img.setAttribute("referrerpolicy", "no-referrer");
+            img.addEventListener("error", () => {
+              img.style.display = "none";
+            });
+          });
+
+          // Generate TOC from h3 & h4
+          const headings = Array.from(bodyEl.querySelectorAll("h3, h4"));
+          const tocList = document.getElementById("toc-list");
+          if (headings.length) {
+            tocList.innerHTML = headings
+              .map((h, i) => {
+                const hid = h.id || `sec-${i + 1}`;
+                h.id = hid;
+                const isSub = h.tagName === "H4";
+                return `<li class="${isSub ? "is-sub" : ""}"><a href="#${hid}">${h.textContent.trim()}</a></li>`;
+              })
+              .join("");
+          } else {
+            document.getElementById("reader-toc").style.display = "none";
+          }
+
+          // Prev / Next pagination
+          const prev = articles[idx - 1];
+          const next = articles[idx + 1];
+          const pager = document.getElementById("reader-pager");
+          pager.innerHTML = `
+            ${prev ? `<a href="article.html?id=${encodeURIComponent(prev.id)}"><span class="reader-pager-label">← 上一篇</span><span class="reader-pager-title">${prev.title}</span></a>` : `<div></div>`}
+            ${next ? `<a class="is-next" href="article.html?id=${encodeURIComponent(next.id)}"><span class="reader-pager-label">下一篇 →</span><span class="reader-pager-title">${next.title}</span></a>` : `<div></div>`}
+          `;
+          updateProgress();
+        })
+        .catch(() => {
+          document.getElementById("reader-title").textContent = "文章载入失败";
+          document.getElementById("reader-body").innerHTML = `<p>无法读取文章数据，请返回 <a href="/">首页</a> 重试。</p>`;
+        });
+    })();
+  </script>
+</body>
+</html>
