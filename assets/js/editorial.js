@@ -264,60 +264,18 @@
         cta: "进入对比台 ↗"
       },
       {
-        tag: "2025 · 交互式诊断",
+        tag: "2026 · 复古游戏",
         accent: "green",
-        title: "Life Compass AI 人生罗盘",
-        desc: "通过结构化问卷梳理人生阶段、痛点与愿景，生成包含现状诊断、破局三策与五年推演的报告。",
-        meta: "AI 交互工具 · Markdown 报告",
-        href: "/custom_pages/life-compass.html",
-        cta: "启动罗盘 ↗"
+        title: "小霸王网页游戏机",
+        desc: "在浏览器里重温经典红白机手感与复古小游戏合集，随时开玩。",
+        meta: "HTML5 · 即开即玩",
+        href: "/custom_pages/games.html",
+        cta: "开玩 ↗"
       }
     ],
     onChange(i) {
       activeWorkIdx = i;
     }
-  });
-
-  initDeck({
-    id: "notes-deck",
-    items: [
-      {
-        tag: "产品复盘 · 2024",
-        accent: "green",
-        title: "“如果只是不停地做计划、执行计划，缺少了复盘，就很容易陷入一种低效的忙碌。”",
-        desc: "复盘是 PDCA 戴明环中最关键的一环，帮助团队把零散实践提炼为可迁移的解决问题能力。",
-        meta: "《关于 B 端产品开发项目的复盘思考》",
-        href: "article.html?id=b-end-product-retrospective",
-        cta: "阅读全文 →"
-      },
-      {
-        tag: "需求分析 · 2024",
-        accent: "blue",
-        title: "“无论谁提出需求，都要先共同回答灵魂七问：落地场景、业务目标、使用主体、验证方式与配套运营。”",
-        desc: "清晰回答这七个问题，才能让产品研发真正聚焦在解决核心业务问题上，而非制造无人使用的功能。",
-        meta: "《关于 B 端产品开发项目的复盘思考》",
-        href: "article.html?id=b-end-product-retrospective",
-        cta: "阅读全文 →"
-      },
-      {
-        tag: "零售数字化 · 2024",
-        accent: "green",
-        title: "“企业微信的真正价值不在于把客户拉进群，而在于打通会员体系、导购赋能与长期留存闭环。”",
-        desc: "结合传统零售数字化转型实践，拆解从触点建设、标签体系到运营 SOP 的完整落地路径。",
-        meta: "《零售行业数字化升级：企业微信实践干货》",
-        href: "article.html?id=retail-wecom-digital-transformation",
-        cta: "阅读全文 →"
-      },
-      {
-        tag: "数据分析 · 2019",
-        accent: "purple",
-        title: "“单独看一个数字毫无意义；只有放在对比与控制变量的坐标系里，异常与机会才会浮现。”",
-        desc: "详解对比分析法与控制变量法在日常产品与运营诊断中的实操逻辑。",
-        meta: "《数据分析：详解 2 种常见的分析方法》",
-        href: "article.html?id=data-analysis-two-methods",
-        cta: "阅读全文 →"
-      }
-    ]
   });
 
   /* ========================================================================
@@ -478,7 +436,7 @@
       { x: 0.68, y: 0.24, label: "MiMo TTS", color: "#1257d4" },
       { x: 0.76, y: 0.58, label: "MFU 3D Anatomy", color: "#a42ea3" },
       { x: 0.44, y: 0.54, label: "Multimodal Arena", color: "#1257d4" },
-      { x: 0.28, y: 0.72, label: "Life Compass", color: "#05825a" }
+      { x: 0.28, y: 0.72, label: "Retro Arcade", color: "#05825a" }
     ];
     setupCanvas(worksCanvas, (ctx, w, h, t) => {
       ctx.clearRect(0, 0, w, h);
