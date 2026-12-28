@@ -228,6 +228,15 @@
     id: "works-deck",
     items: [
       {
+        tag: "2026.12 · 互动拼图",
+        accent: "amber",
+        title: "云上拼图 · Jigsaw Atelier",
+        desc: "把热气球与金色田野的风景切成拼图，支持四档难度、拖拽自动吸附与计时统计。",
+        meta: "HTML5 Canvas · 四档难度",
+        href: "/jigsaw/",
+        cta: "开始拼图 ↗"
+      },
+      {
         tag: "2026 · AI 内容工具",
         accent: "green",
         title: "小红书爆款封面生成引擎",
@@ -432,6 +441,7 @@
       r: 0.8 + rand() * 1.1
     }));
     const nodes = [
+      { x: 0.50, y: 0.30, label: "Jigsaw Atelier", color: "#d97706" },
       { x: 0.24, y: 0.30, label: "RedNote Engine", color: "#05825a" },
       { x: 0.68, y: 0.24, label: "MiMo TTS", color: "#1257d4" },
       { x: 0.76, y: 0.58, label: "MFU 3D Anatomy", color: "#a42ea3" },
