@@ -768,6 +768,10 @@ body {
   margin-top: 0;
 }
 
+.solo-main .works-grid {
+  margin-top: 0;
+}
+
 .contact-bar {
   flex: 0 0 auto;
   border-top: 1px solid var(--rule);
