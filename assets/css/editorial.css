@@ -733,16 +733,100 @@ img {
   margin-top: 24px;
 }
 
+/* ==========================================================================
+   Single-Page Composition (.solo-main + .contact-bar)
+   One continuous page: fixed top bar → works catalog → bottom contact strip
+   ========================================================================== */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .solo-main {
+  flex: 1 0 auto;
   padding-top: var(--bar);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .solo-main section {
   scroll-margin-top: var(--bar);
 }
 
+.solo-main .section-band {
+  padding: clamp(36px, 6vh, 72px) var(--page-edge);
+}
+
+.solo-main .section-band::before {
+  display: none;
+}
+
 .solo-main .works-index {
   margin-top: 0;
+}
+
+.contact-bar {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  scroll-margin-top: var(--bar);
+}
+
+.contact-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--page-edge);
+}
+
+.contact-bar__text {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contact-bar__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.contact-bar__say {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.contact-bar .social-links {
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+@media (max-width: 680px) {
+  .contact-bar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px var(--page-edge);
+  }
+
+  .contact-bar__text {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact-bar .social-links {
+    justify-content: flex-start;
+    gap: 18px;
+  }
 }
 
 .work-card {
@@ -1609,6 +1693,15 @@ img {
 
   .work-card-title {
     font-size: 15.5px;
+  }
+
+  .work-card-meta-line {
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .work-card-arrow {
+    flex-shrink: 0;
   }
 }
 

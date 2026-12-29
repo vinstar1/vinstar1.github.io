@@ -15,12 +15,11 @@
       sitebar.classList.toggle("scrolled", window.scrollY > 8);
     }
     if (navLinks.length) {
-      const contact = document.getElementById("contact");
-      const onContact = contact
-        ? contact.getBoundingClientRect().top < window.innerHeight * 0.55
-        : false;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight > window.innerHeight + 2;
+      const atBottom = scrollable && window.innerHeight + window.scrollY >= doc.scrollHeight - 24;
       navLinks.forEach((a) => {
-        a.classList.toggle("is-active", (a.getAttribute("href") === "#contact") === onContact);
+        a.classList.toggle("is-active", (a.getAttribute("href") === "#contact") === atBottom);
       });
     }
   };
