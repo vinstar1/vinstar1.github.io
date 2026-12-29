@@ -733,6 +733,14 @@ img {
   margin-top: 24px;
 }
 
+.solo-main {
+  padding-top: var(--bar);
+}
+
+.solo-main section {
+  scroll-margin-top: var(--bar);
+}
+
 .solo-main .works-index {
   margin-top: 0;
 }
@@ -1595,8 +1603,12 @@ img {
    ========================================================================== */
 
 @media (max-width: 1180px) {
-  .works-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .work-card {
+    padding: 18px 16px 15px;
+  }
+
+  .work-card-title {
+    font-size: 15.5px;
   }
 }
 
