@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiMo V2.5 语音合成对比台 | 创新研习社</title>
+  <meta name="description" content="同一段文字，两种合成路径。输入文字、选择两个 MiMo-V2.5-TTS 模型，生成后两条音轨并排显示，点一下波形即可试听。">
+  <meta name="author" content="创新研习社">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+  <!-- 由 tailwind.src.css 构建；改样式后重新构建 -->
+  <link rel="stylesheet" href="./tailwind.css">
+</head>
+<body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased selection:bg-brand/15">
+
+  <header class="sticky top-0 z-40 h-[62px] border-b border-rule bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between px-5 sm:px-8">
+      <a href="/" class="text-[15px] font-medium tracking-[-0.012em] text-ink">创新研习社</a>
+      <nav aria-label="主导航" class="flex items-center gap-6 text-sm text-ink-2">
+        <a href="/#works" class="transition-colors hover:text-ink">作品</a>
+        <a href="/#contact" class="transition-colors hover:text-ink">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-[1280px] flex-1 px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs text-ink-3">MiMo-V2.5-TTS · 对比试听</p>
+      <h1 class="mt-3 font-serif text-[32px] leading-[1.14] tracking-[-0.02em] text-ink sm:text-[44px]">听出两个声音之间的差别</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-2">同一段文字，两种合成路径。生成后两条音轨会并排显示，点一下波形就能试听。</p>
+    </div>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
+
+      <!-- 左：合成设置 -->
+      <section aria-label="合成设置" class="space-y-6 lg:col-span-5">
+
+        <div>
+          <div class="mb-2 flex items-baseline justify-between gap-3">
+            <label for="text" class="text-sm font-medium text-ink">合成文本</label>
+            <span class="flex items-baseline gap-3 text-xs text-ink-3">
+              <span id="charCount" class="font-mono">0 字</span>
+              <button type="button" id="fillSample" class="underline decoration-rule underline-offset-4 transition-colors hover:text-ink">填入示例</button>
+            </span>
+          </div>
+          <textarea id="text" rows="5" placeholder="输入想要合成的文字…" class="block min-h-[132px] w-full resize-y rounded-xl border border-rule bg-white px-3.5 py-3 text-[15px] leading-relaxed text-ink transition-colors placeholder:text-ink-3/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15"></textarea>
+        </div>
+
+        <div class="border-t border-line pt-6">
+          <div class="mb-2 flex items-baseline justify-between gap-3">
+            <span id="modelLabel" class="text-sm font-medium text-ink">对比模型</span>
+            <span id="modelCount" class="font-mono text-xs text-ink-3">已选 2 / 2</span>
+          </div>
+          <div role="group" aria-labelledby="modelLabel" class="space-y-2.5">
+            <label class="flex h-full cursor-pointer items-start gap-3 rounded-xl border border-rule bg-white p-3.5 transition-colors hover:border-ink-3 has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+              <input type="checkbox" name="model" value="mimo-v2.5-tts" checked class="mt-0.5 h-4 w-4 shrink-0 accent-brand">
+              <span class="min-w-0">
+                <span class="block text-sm font-medium text-ink">预置精品音色</span>
+                <span class="mt-0.5 block font-mono text-[11px] text-ink-3">mimo-v2.5-tts</span>
+                <span class="mt-1.5 block text-xs leading-relaxed text-ink-2">固定音色快速试听，支持唱歌与标签风格。</span>
+              </span>
+            </label>
+            <label class="flex h-full cursor-pointer items-start gap-3 rounded-xl border border-rule bg-white p-3.5 transition-colors hover:border-ink-3 has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+              <input type="checkbox" name="model" value="mimo-v2.5-tts-voicedesign" checked class="mt-0.5 h-4 w-4 shrink-0 accent-brand">
+              <span class="min-w-0">
+                <span class="block text-sm font-medium text-ink">文本设计音色</span>
+                <span class="mt-0.5 block font-mono text-[11px] text-ink-3">mimo-v2.5-tts-voicedesign</span>
+                <span class="mt-1.5 block text-xs leading-relaxed text-ink-2">用一句描述生成定制声线，适合角色配音。</span>
+              </span>
+            </label>
+            <label class="flex h-full cursor-pointer items-start gap-3 rounded-xl border border-rule bg-white p-3.5 transition-colors hover:border-ink-3 has-[:checked]:border-brand has-[:checked]:bg-brand/5 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+              <input type="checkbox" name="model" value="mimo-v2.5-tts-voiceclone" class="mt-0.5 h-4 w-4 shrink-0 accent-brand">
+              <span class="min-w-0">
+                <span class="block text-sm font-medium text-ink">音色复刻</span>
+                <span class="mt-0.5 block font-mono text-[11px] text-ink-3">mimo-v2.5-tts-voiceclone</span>
+                <span class="mt-1.5 block text-xs leading-relaxed text-ink-2">上传 mp3 / wav 样本复刻声音，再合成同一段文本。</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="border-t border-line pt-6">
+          <div class="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+            <div class="field">
+              <div class="mb-2 flex items-baseline justify-between gap-3">
+                <label for="voice" class="text-sm font-medium text-ink">预置音色</label>
+                <span class="field-hint hidden text-xs text-ink-3">选「预置精品音色」后可用</span>
+              </div>
+              <select id="voice" data-requires="mimo-v2.5-tts" class="h-11 w-full rounded-xl border border-rule bg-white px-3.5 text-[15px] text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:border-line disabled:bg-paper-2 disabled:text-ink-3">
+                <option value="mimo_default">MiMo-默认</option>
+                <option value="冰糖">冰糖（中文女声）</option>
+                <option value="茉莉">茉莉（中文女声）</option>
+                <option value="苏打">苏打（中文男声）</option>
+                <option value="白桦">白桦（中文男声）</option>
+                <option value="Mia">Mia（英文女声）</option>
+                <option value="Chloe">Chloe（英文女声）</option>
+                <option value="Milo">Milo（英文男声）</option>
+                <option value="Dean">Dean（英文男声）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="mb-2 flex items-baseline justify-between gap-3">
+                <label for="style" class="text-sm font-medium text-ink">风格标签</label>
+              </div>
+              <input id="style" type="text" placeholder="如：开心, 语速稍快, 粤语" class="h-11 w-full rounded-xl border border-rule bg-white px-3.5 text-[15px] text-ink transition-colors placeholder:text-ink-3/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15">
+            </div>
+
+            <div class="field sm:col-span-2">
+              <div class="mb-2 flex items-baseline justify-between gap-3">
+                <label for="designPrompt" class="text-sm font-medium text-ink">音色设计描述</label>
+                <span class="field-hint hidden text-xs text-ink-3">选「文本设计音色」后可用</span>
+              </div>
+              <input id="designPrompt" type="text" data-requires="mimo-v2.5-tts-voicedesign" value="温柔清亮的年轻女声，语速自然，表达亲切但有专业感。" placeholder="描述想要的音色" class="h-11 w-full rounded-xl border border-rule bg-white px-3.5 text-[15px] text-ink transition-colors placeholder:text-ink-3/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:border-line disabled:bg-paper-2 disabled:text-ink-3">
+            </div>
+
+            <div class="field sm:col-span-2">
+              <div class="mb-2 flex items-baseline justify-between gap-3">
+                <label for="cloneFile" class="text-sm font-medium text-ink">复刻音频样本</label>
+                <span class="field-hint hidden text-xs text-ink-3">选「音色复刻」后可用</span>
+              </div>
+              <input id="cloneFile" type="file" data-requires="mimo-v2.5-tts-voiceclone" accept="audio/mpeg,audio/mp3,audio/wav" class="h-11 w-full rounded-xl border border-rule bg-white px-3 text-[15px] text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:border-line disabled:bg-paper-2 disabled:text-ink-3">
+            </div>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-ink-3">复刻样本编码后不能超过 10 MB；为控制等待时间，一次最多对比两个模型。</p>
+        </div>
+
+        <div class="border-t border-line pt-6">
+          <div class="mb-2 flex items-baseline justify-between gap-3">
+            <span id="styleTagLabel" class="text-sm font-medium text-ink">快捷风格</span>
+            <span class="text-xs text-ink-3">可多选，会写入风格标签</span>
+          </div>
+          <div role="group" aria-labelledby="styleTagLabel" class="flex flex-wrap gap-2">
+            <button type="button" data-style="变快" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">变快</button>
+            <button type="button" data-style="变慢" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">变慢</button>
+            <button type="button" data-style="开心" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">开心</button>
+            <button type="button" data-style="悲伤" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">悲伤</button>
+            <button type="button" data-style="粤语" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">粤语</button>
+            <button type="button" data-style="东北话" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">东北话</button>
+            <button type="button" data-style="唱歌" aria-pressed="false" class="h-8 rounded-full border border-rule bg-white px-3 text-sm text-ink-2 transition-colors hover:border-ink-3 hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">唱歌</button>
+          </div>
+
+          <button type="button" id="generate" class="mt-6 flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-brand px-5 text-[15px] font-medium text-white transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:bg-ink-3/40">
+            <span id="spinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
+            <span id="btnText">生成对比语音</span>
+          </button>
+          <p id="notice" role="alert" class="mt-3 hidden text-sm leading-relaxed text-danger"></p>
+        </div>
+      </section>
+
+      <!-- 右：双轨试听 -->
+      <section aria-label="试听" class="lg:col-span-7 lg:sticky lg:top-[86px]">
+        <div class="mb-2 flex items-baseline justify-between gap-3">
+          <h2 class="text-sm font-medium text-ink">试听</h2>
+          <span id="resultMeta" aria-live="polite" class="font-mono text-xs text-ink-3">等待生成</span>
+        </div>
+        <p id="tracksHint" class="mb-4 text-sm leading-relaxed text-ink-2">点一下波形即可试听，播放一条时另一条会自动暂停。</p>
+
+        <div id="tracks" class="grid scroll-mt-[86px] gap-4 sm:grid-cols-2">
+          <div class="flex min-h-[220px] flex-col rounded-2xl border border-dashed border-rule p-4">
+            <div class="min-w-0">
+              <h3 class="flex items-center gap-2 text-sm font-medium text-ink-3">
+                <span class="font-mono text-xs">A</span>
+                <span class="truncate">预置精品音色</span>
+              </h3>
+              <p class="mt-0.5 truncate font-mono text-[11px] text-ink-3">mimo-v2.5-tts</p>
+            </div>
+            <div class="mt-4 flex h-24 items-center justify-center rounded-xl bg-paper-2/60 text-xs text-ink-3">生成后显示波形</div>
+            <p class="mt-3 font-mono text-xs text-ink-3">0:00 / 0:00</p>
+          </div>
+          <div class="flex min-h-[220px] flex-col rounded-2xl border border-dashed border-rule p-4">
+            <div class="min-w-0">
+              <h3 class="flex items-center gap-2 text-sm font-medium text-ink-3">
+                <span class="font-mono text-xs">B</span>
+                <span class="truncate">文本设计音色</span>
+              </h3>
+              <p class="mt-0.5 truncate font-mono text-[11px] text-ink-3">mimo-v2.5-tts-voicedesign</p>
+            </div>
+            <div class="mt-4 flex h-24 items-center justify-center rounded-xl bg-paper-2/60 text-xs text-ink-3">生成后显示波形</div>
+            <p class="mt-3 font-mono text-xs text-ink-3">0:00 / 0:00</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-rule">
+    <div class="mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3.5">
+        <span class="font-mono text-xs text-ink-3">联系</span>
+        <span class="text-[15px] text-ink-2">欢迎交流产品、AI 工具或任何有趣的想法。</span>
+      </div>
+      <nav aria-label="联系方式" class="flex items-center gap-5">
+        <button type="button" data-open-wechat aria-label="微信" title="微信" class="transition-transform hover:-translate-y-0.5"><img src="/assets/icons/social/wechat.svg" alt="" width="20" height="20" class="block"></button>
+        <a href="https://github.com/vinstar1" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" class="transition-transform hover:-translate-y-0.5"><img src="/assets/icons/social/github.svg" alt="" width="19" height="19" class="block"></a>
+        <a href="mailto:jackxu11011@gmail.com" aria-label="Gmail：发送邮件" title="Gmail" class="transition-transform hover:-translate-y-0.5"><img src="/assets/icons/social/gmail.svg" alt="" width="21" height="21" class="block"></a>
+        <a href="https://www.xiaohongshu.com/user/profile/5c130a9500000000060082de?m_source=pinpai" target="_blank" rel="noreferrer" aria-label="小红书" title="小红书" class="transition-transform hover:-translate-y-0.5"><img src="/assets/icons/social/xiaohongshu.svg" alt="" width="19" height="19" class="block"></a>
+        <a href="https://www.woshipm.com/u/168852" target="_blank" rel="noreferrer" aria-label="人人都是产品经理" title="人人都是产品经理" class="transition-transform hover:-translate-y-0.5"><img src="/assets/icons/social/woshipm.svg" alt="" width="20" height="20" class="block"></a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- 微信二维码 -->
+  <div id="wechat-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-5 backdrop-blur-[2px]">
+    <div class="relative w-full max-w-[320px] rounded-2xl bg-paper p-6 text-center shadow-xl">
+      <button type="button" data-close-wechat aria-label="关闭弹窗" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink">✕</button>
+      <h2 id="wechat-title" class="text-base font-medium text-ink">微信扫码联系</h2>
+      <p class="mt-1 text-sm text-ink-2">欢迎交流产品思考、AI 工具实验或合作想法</p>
+      <img src="/img/wechat_qr.png" alt="创新研习社微信二维码" width="192" height="192" class="mx-auto mt-4 w-48 rounded-xl border border-rule">
+      <p class="mt-3 font-mono text-xs text-ink-3">创新研习社 · vinstar1</p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const API_KEY = 'sk-caxbt7w15e20dxadd3t7vyp9t36pdvbdn36r7jxbpnz1coro';
+      const API_URL = 'https://api.xiaomimimo.com/v1/chat/completions';
+      const MAX_MODELS = 2;
+      const MAX_CLONE_BYTES = 7.4 * 1024 * 1024;
+      const BARS = 96;
+      const MODELS = {
+        'mimo-v2.5-tts': { name: '预置精品音色', file: 'mimo-preset' },
+        'mimo-v2.5-tts-voicedesign': { name: '文本设计音色', file: 'mimo-voicedesign' },
+        'mimo-v2.5-tts-voiceclone': { name: '音色复刻', file: 'mimo-voiceclone' }
+      };
+      const SAMPLE_TEXT = '欢迎来到语音合成对比台。同一段文字，我们会用两种不同的合成路径各读一遍，你可以并排试听，听出它们在语气、节奏和自然度上的差别。';
+      const BAR_PLAYED = '#ff6700';
+      const BAR_IDLE = 'rgba(20, 20, 19, 0.2)';
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        text: $('text'),
+        charCount: $('charCount'),
+        fillSample: $('fillSample'),
+        modelChecks: Array.from(document.querySelectorAll('input[name="model"]')),
+        modelCount: $('modelCount'),
+        voice: $('voice'),
+        style: $('style'),
+        design: $('designPrompt'),
+        clone: $('cloneFile'),
+        styleTags: Array.from(document.querySelectorAll('[data-style]')),
+        generate: $('generate'),
+        spinner: $('spinner'),
+        btnText: $('btnText'),
+        notice: $('notice'),
+        tracks: $('tracks'),
+        tracksHint: $('tracksHint'),
+        resultMeta: $('resultMeta'),
+        required: Array.from(document.querySelectorAll('[data-requires]'))
+      };
+
+      let activeTracks = [];
+      let hasResults = false;
+
+      /* ---------- 模型与参数联动 ---------- */
+
+      const selectedModels = () => els.modelChecks.filter((c) => c.checked).map((c) => c.value);
+
+      function syncModels() {
+        const selected = selectedModels();
+        els.modelChecks.forEach((c) => {
+          c.disabled = selected.length >= MAX_MODELS && !c.checked;
+        });
+        els.modelCount.textContent = `已选 ${selected.length} / ${MAX_MODELS}`;
+
+        els.required.forEach((control) => {
+          const on = selected.includes(control.dataset.requires);
+          const field = control.closest('.field');
+          control.disabled = !on;
+          if (field) {
+            field.classList.toggle('opacity-60', !on);
+            const hint = field.querySelector('.field-hint');
+            if (hint) hint.classList.toggle('hidden', on);
+          }
+        });
+
+        if (!hasResults) renderSlots();
+      }
+
+      /* ---------- 风格标签 ---------- */
+
+      const parseStyles = () => els.style.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+
+      function syncStyleTags() {
+        const styles = parseStyles();
+        els.styleTags.forEach((tag) => {
+          tag.setAttribute('aria-pressed', styles.includes(tag.dataset.style) ? 'true' : 'false');
+        });
+      }
+
+      els.styleTags.forEach((tag) => {
+        tag.addEventListener('click', () => {
+          const val = tag.dataset.style;
+          const styles = parseStyles();
+          els.style.value = (styles.includes(val) ? styles.filter((s) => s !== val) : [...styles, val]).join(', ');
+          syncStyleTags();
+        });
+      });
+      els.style.addEventListener('input', syncStyleTags);
+
+      /* ---------- 文本 ---------- */
+
+      const syncCount = () => {
+        els.charCount.textContent = `${els.text.value.length} 字`;
+      };
+      els.text.addEventListener('input', syncCount);
+      els.fillSample.addEventListener('click', () => {
+        els.text.value = SAMPLE_TEXT;
+        syncCount();
+        els.text.focus();
+      });
+
+      /* ---------- 提示 ---------- */
+
+      function showNotice(message) {
+        els.notice.textContent = message;
+        els.notice.classList.toggle('hidden', !message);
+      }
+
+      function validate(models) {
+        if (!els.text.value.trim()) return '请先输入要合成的文字。';
+        if (!models.length) return '至少选择一个模型。';
+        if (models.includes('mimo-v2.5-tts-voiceclone')) {
+          const file = els.clone.files && els.clone.files[0];
+          if (!file) return '选择音色复刻时，需要先上传 mp3 或 wav 样本。';
+          if (file.size > MAX_CLONE_BYTES) return '样本文件超过 7.4 MB，编码后会超出 10 MB 上限，请换一个更小的音频。';
+        }
+        return '';
+      }
+
+      /* ---------- 合成请求 ---------- */
+
+      function fileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const raw = String(reader.result || '');
+            const base64 = raw.split(',')[1] || '';
+            const mime = file.name.toLowerCase().endsWith('.wav') ? 'audio/wav' : 'audio/mpeg';
+            resolve(`data:${mime};base64,${base64}`);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function requestAudio(model, text, cloneVoice) {
+        const styles = els.style.value.trim();
+        const styledText = styles ? `(${styles})${text}` : text;
+        const messages = [];
+        const audio = { format: 'wav' };
+
+        if (model === 'mimo-v2.5-tts') {
+          if (styles) messages.push({ role: 'user', content: `请按这些风格演绎：${styles}` });
+          messages.push({ role: 'assistant', content: styledText });
+          audio.voice = els.voice.value;
+        }
+
+        if (model === 'mimo-v2.5-tts-voicedesign') {
+          messages.push({ role: 'user', content: els.design.value.trim() || '自然、清晰、有亲和力的声音。' });
+          messages.push({ role: 'assistant', content: styledText });
+        }
+
+        if (model === 'mimo-v2.5-tts-voiceclone') {
+          messages.push({ role: 'user', content: styles ? `请按这些风格演绎：${styles}` : '' });
+          messages.push({ role: 'assistant', content: styledText });
+          audio.voice = cloneVoice;
+        }
+
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'api-key': API_KEY },
+          body: JSON.stringify({ model, messages, audio })
+        });
+
+        if (!response.ok) {
+          const detail = await response.text().catch(() => '');
+          throw new Error(detail ? detail.slice(0, 240) : `接口返回 HTTP ${response.status}`);
+        }
+
+        const result = await response.json();
+        const data = result && result.choices && result.choices[0] && result.choices[0].message
+          && result.choices[0].message.audio && result.choices[0].message.audio.data;
+        if (!data) throw new Error('接口没有返回音频数据。');
+
+        const binary = atob(data);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Blob([bytes], { type: 'audio/wav' });
+      }
+
+      /* ---------- 波形 ---------- */
+
+      async function computePeaks(blob) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new Ctx();
+          const buffer = await ctx.decodeAudioData(await blob.arrayBuffer());
+          const data = buffer.getChannelData(0);
+          const step = Math.max(1, Math.floor(data.length / BARS));
+          const peaks = new Float32Array(BARS);
+          let max = 0;
+          for (let i = 0; i < BARS; i++) {
+            let peak = 0;
+            const start = i * step;
+            for (let j = 0; j < step && start + j < data.length; j += 8) {
+              const v = Math.abs(data[start + j]);
+              if (v > peak) peak = v;
+            }
+            peaks[i] = peak;
+            if (peak > max) max = peak;
+          }
+          if (max > 0) for (let i = 0; i < BARS; i++) peaks[i] /= max;
+          ctx.close();
+          return { peaks, duration: buffer.duration };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function drawWave(canvas, peaks, progress) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const n = peaks.length;
+        const gap = 2;
+        const barW = Math.max(1, (w - gap * (n - 1)) / n);
+        const radius = Math.min(barW / 2, 2);
+        for (let i = 0; i < n; i++) {
+          const barH = Math.max(2, peaks[i] * (h - 20));
+          const x = i * (barW + gap);
+          const y = (h - barH) / 2;
+          ctx.fillStyle = (i + 0.5) / n <= progress ? BAR_PLAYED : BAR_IDLE;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x, y, barW, barH, radius);
+          else ctx.rect(x, y, barW, barH);
+          ctx.fill();
+        }
+      }
+
+      const fmt = (sec) => {
+        const s = Math.max(0, Math.floor(sec || 0));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      };
+
+      function updateTrack(track) {
+        const current = track.audio ? track.audio.currentTime : 0;
+        const progress = track.duration ? Math.min(1, current / track.duration) : 0;
+        if (track.peaks) drawWave(track.canvas, track.peaks, progress);
+        track.timeEl.textContent = `${fmt(current)} / ${fmt(track.duration)}`;
+      }
+
+      function setPlaying(track, playing) {
+        track.waveBtn.dataset.playing = playing ? 'true' : 'false';
+        track.waveBtn.setAttribute('aria-label', `${playing ? '暂停' : '播放'} ${MODELS[track.model].name}`);
+      }
+
+      function togglePlay(track) {
+        if (!track.audio) return;
+        if (track.audio.paused) {
+          activeTracks.forEach((other) => {
+            if (other !== track && other.audio && !other.audio.paused) {
+              other.audio.pause();
+              setPlaying(other, false);
+            }
+          });
+          track.audio.play().then(() => {
+            setPlaying(track, true);
+            const step = () => {
+              if (!track.audio || track.audio.paused) return;
+              updateTrack(track);
+              requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          }).catch(() => {});
+        } else {
+          track.audio.pause();
+          setPlaying(track, false);
+        }
+      }
+
+      /* ---------- 结果卡片 ---------- */
+
+      function createTrackCard(model, index) {
+        const info = MODELS[model];
+        const card = document.createElement('article');
+        card.className = 'track-enter flex flex-col rounded-2xl border border-rule bg-white p-4';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="flex items-center gap-2 text-sm font-medium text-ink">
+                <span class="font-mono text-xs text-ink-3">${'AB'[index] || ''}</span>
+                <span class="truncate">${info.name}</span>
+              </h3>
+              <p class="mt-0.5 truncate font-mono text-[11px] text-ink-3">${model}</p>
+            </div>
+            <span data-role="status" class="shrink-0 rounded-full bg-paper-2 px-2.5 py-1 text-xs text-ink-2">生成中</span>
+          </div>
+          <button type="button" data-role="wave" data-playing="false" aria-label="播放 ${info.name}" class="group relative mt-4 block h-24 w-full overflow-hidden rounded-xl bg-paper-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
+            <canvas data-role="canvas" class="h-full w-full" aria-hidden="true"></canvas>
+            <span class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm transition-opacity group-data-[playing=true]:opacity-0">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 translate-x-[1px]" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+            </span>
+          </button>
+          <p data-role="hint" class="mt-4 hidden min-h-24 break-words rounded-xl bg-danger/5 p-3 text-xs leading-relaxed text-danger"></p>
+          <div class="mt-3 flex items-center justify-between gap-3 text-xs text-ink-3">
+            <span data-role="time" class="font-mono">0:00 / 0:00</span>
+            <a data-role="download" class="hidden underline decoration-rule underline-offset-4 transition-colors hover:text-ink">下载 wav</a>
+          </div>`;
+        els.tracks.appendChild(card);
+        return {
+          model,
+          card,
+          statusEl: card.querySelector('[data-role="status"]'),
+          waveBtn: card.querySelector('[data-role="wave"]'),
+          canvas: card.querySelector('[data-role="canvas"]'),
+          hintEl: card.querySelector('[data-role="hint"]'),
+          timeEl: card.querySelector('[data-role="time"]'),
+          downloadEl: card.querySelector('[data-role="download"]'),
+          audio: null,
+          peaks: null,
+          duration: 0
+        };
+      }
+
+      function createSlot(model, index) {
+        const slot = document.createElement('div');
+        slot.className = 'flex min-h-[220px] flex-col rounded-2xl border border-dashed border-rule p-4';
+        if (!model) {
+          slot.className = 'flex min-h-[220px] items-center rounded-2xl border border-dashed border-rule p-4 text-xs leading-relaxed text-ink-3';
+          slot.textContent = '再选一个模型，就能并排对比两条音轨。';
+          return slot;
+        }
+        slot.innerHTML = `
+          <div class="min-w-0">
+            <h3 class="flex items-center gap-2 text-sm font-medium text-ink-3">
+              <span class="font-mono text-xs">${'AB'[index] || ''}</span>
+              <span class="truncate">${MODELS[model].name}</span>
+            </h3>
+            <p class="mt-0.5 truncate font-mono text-[11px] text-ink-3">${model}</p>
+          </div>
+          <div class="mt-4 flex h-24 items-center justify-center rounded-xl bg-paper-2/60 text-xs text-ink-3">生成后显示波形</div>
+          <p class="mt-3 font-mono text-xs text-ink-3">0:00 / 0:00</p>`;
+        return slot;
+      }
+
+      function renderSlots() {
+        const models = selectedModels();
+        els.tracks.innerHTML = '';
+        models.forEach((model, index) => els.tracks.appendChild(createSlot(model, index)));
+        if (models.length < MAX_MODELS) els.tracks.appendChild(createSlot(null, models.length));
+      }
+
+      async function completeTrack(track, blob) {
+        track.url = URL.createObjectURL(blob);
+        track.audio = new Audio(track.url);
+        track.audio.preload = 'auto';
+        track.audio.addEventListener('loadedmetadata', () => {
+          if (track.audio.duration && Number.isFinite(track.audio.duration)) {
+            track.duration = track.audio.duration;
+            updateTrack(track);
+          }
+        });
+        track.audio.addEventListener('ended', () => {
+          setPlaying(track, false);
+          updateTrack(track);
+        });
+        track.waveBtn.addEventListener('click', () => togglePlay(track));
+
+        const decoded = await computePeaks(blob);
+        track.peaks = decoded ? decoded.peaks : new Float32Array(BARS).fill(0.12);
+        if (decoded && decoded.duration) track.duration = decoded.duration;
+        updateTrack(track);
+
+        track.downloadEl.href = track.url;
+        track.downloadEl.download = `${MODELS[track.model].file}.wav`;
+        track.downloadEl.classList.remove('hidden');
+
+        track.statusEl.textContent = '完成';
+        track.statusEl.className = 'shrink-0 rounded-full bg-brand/10 px-2.5 py-1 text-xs text-brand-600';
+      }
+
+      function failTrack(track, message) {
+        track.statusEl.textContent = '失败';
+        track.statusEl.className = 'shrink-0 rounded-full bg-danger/10 px-2.5 py-1 text-xs text-danger';
+        track.waveBtn.classList.add('hidden');
+        track.hintEl.textContent = message;
+        track.hintEl.classList.remove('hidden');
+      }
+
+      function setGenerating(on) {
+        els.generate.disabled = on;
+        els.spinner.classList.toggle('hidden', !on);
+        els.btnText.textContent = on ? '生成中…' : '生成对比语音';
+      }
+
+      els.generate.addEventListener('click', async () => {
+        const text = els.text.value.trim();
+        const models = selectedModels();
+        const problem = validate(models);
+        if (problem) {
+          showNotice(problem);
+          return;
+        }
+        showNotice('');
+
+        let cloneVoice = '';
+        if (models.includes('mimo-v2.5-tts-voiceclone')) {
+          cloneVoice = await fileToDataUrl(els.clone.files[0]);
+        }
+
+        setGenerating(true);
+        hasResults = true;
+        els.tracksHint.classList.add('hidden');
+        els.resultMeta.textContent = '生成中…';
+        els.tracks.innerHTML = '';
+        activeTracks = models.map((model, index) => createTrackCard(model, index));
+        if (models.length === 1) els.tracks.appendChild(createSlot(null, 1));
+        if (window.matchMedia('(max-width: 1023px)').matches) {
+          els.tracks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        let done = 0;
+        await Promise.all(activeTracks.map(async (track) => {
+          try {
+            await completeTrack(track, await requestAudio(track.model, text, cloneVoice));
+            done += 1;
+          } catch (err) {
+            failTrack(track, err && err.message ? err.message : '生成失败，请稍后重试。');
+          }
+        }));
+
+        els.resultMeta.textContent = done === activeTracks.length
+          ? `完成 · ${done} 条音轨`
+          : done
+            ? `部分完成 · ${done}/${activeTracks.length} 条音轨`
+            : '生成失败';
+        setGenerating(false);
+      });
+
+      window.addEventListener('resize', () => {
+        activeTracks.forEach((track) => {
+          if (track.peaks) updateTrack(track);
+        });
+      });
+
+      /* ---------- 微信二维码 ---------- */
+
+      const modal = $('wechat-modal');
+      const openers = document.querySelectorAll('[data-open-wechat]');
+      const closers = document.querySelectorAll('[data-close-wechat]');
+      let lastFocus = null;
+
+      const openModal = () => {
+        lastFocus = document.activeElement;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.setAttribute('aria-hidden', 'false');
+        const closeBtn = modal.querySelector('[data-close-wechat]');
+        if (closeBtn) closeBtn.focus();
+      };
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      };
+
+      openers.forEach((btn) => btn.addEventListener('click', openModal));
+      closers.forEach((btn) => btn.addEventListener('click', closeModal));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
+      });
+
+      /* ---------- 初始化 ---------- */
+
+      els.modelChecks.forEach((check) => check.addEventListener('change', syncModels));
+      syncModels();
+      syncStyleTags();
+      syncCount();
+    })();
+  </script>
+</body>
+</html>
