@@ -1,146 +1,665 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>创新研习社 — 个人作品与思考集</title>
-  <meta name="description" content="创新研习社（vinstar1）的个人博客与作品展示页：汇集可直接在线体验的 AI 与交互式小作品。">
-  <meta name="author" content="创新研习社">
-  <meta name="theme-color" content="#faf9f5">
+  <title>Jack Xu — AI PM · 作品集</title>
+  <meta name="description" content="Jack Xu（创新研习社 / vinstar1）的个人作品集：AI 产品与可直接在线体验的交互式小作品。">
+  <meta name="author" content="Jack Xu">
+  <meta name="theme-color" content="#FAF8F5" id="meta-theme-color">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="创新研习社 — 个人作品与思考集">
-  <meta property="og:description" content="在线交互作品目录与联系方式。">
+  <meta property="og:title" content="Jack Xu — AI PM · 作品集">
+  <meta property="og:description" content="AI 产品与可直接在线体验的交互式小作品。">
   <meta property="og:image" content="/img/237935975.jpeg">
   <link rel="icon" href="/img/favicon.ico">
+
+  <!-- 主题与动效开关：先于渲染执行，避免闪白 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('jx-theme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
+      root.classList.add('js');
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/editorial.css">
-</head>
-<body>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 
-  <!-- Sticky Minimalist Header -->
-  <header class="sitebar" id="sitebar">
-    <div class="sh-row">
-      <a class="sh-brand" href="#works" aria-label="作品目录">
-        <span>作品目录</span>
-      </a>
-      <nav class="sh-nav" aria-label="主导航">
-        <a href="#works" class="is-active">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>作品</span>
-        </a>
-        <a href="#contact">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-          <span>联系</span>
-        </a>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: 'var(--bg)',
+            surface: 'var(--surface)',
+            ink: 'var(--ink)',
+            'ink-2': 'var(--ink-2)',
+            'ink-3': 'var(--ink-3)',
+            accent: 'var(--accent)',
+            'accent-ink': 'var(--accent-ink)',
+            line: 'var(--line)'
+          },
+          fontFamily: {
+            display: ['Inter', '"Noto Serif SC"', '"Source Han Serif SC"', 'serif'],
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ---------- 设计变量：暖白底 + 近黑字 + 单一强调色深墨绿 ---------- */
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --ink-2: #56534D;
+      --ink-3: #8B877F;
+      --accent: #1F4D3A;
+      --accent-ink: #1F4D3A;          /* 强调色用于文字时 */
+      --on-accent: #FAF8F5;
+      --accent-tint: rgba(31, 77, 58, 0.08);
+      --line: rgba(17, 17, 17, 0.10);
+      --line-strong: rgba(17, 17, 17, 0.22);
+      --grid: rgba(17, 17, 17, 0.09);
+      --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 10px 30px -18px rgba(17, 17, 17, 0.10);
+      --shadow-hover: 0 2px 4px rgba(17, 17, 17, 0.05), 0 20px 40px -20px rgba(17, 17, 17, 0.18);
+      --cover-grid: rgba(17, 17, 17, 0.07);
+      --cover-glow: rgba(255, 255, 255, 0.62);
+      --cover-tint: rgba(31, 77, 58, 0.11);
+    }
+
+    .dark {
+      --bg: #0D0D0C;
+      --surface: #151514;
+      --ink: #F2F0EB;
+      --ink-2: #A9A69E;
+      --ink-3: #74716A;
+      --accent: #1F4D3A;
+      --accent-ink: #8FC2AA;          /* 深色下同色相提亮，保证可读 */
+      --on-accent: #FAF8F5;
+      --accent-tint: rgba(143, 194, 170, 0.12);
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.24);
+      --grid: rgba(255, 255, 255, 0.07);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.40), 0 12px 30px -20px rgba(0, 0, 0, 0.60);
+      --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.50), 0 22px 44px -22px rgba(0, 0, 0, 0.80);
+      --cover-grid: rgba(255, 255, 255, 0.06);
+      --cover-glow: rgba(255, 255, 255, 0.07);
+      --cover-tint: rgba(143, 194, 170, 0.09);
+    }
+
+    html { background-color: var(--bg); }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--accent); color: var(--on-accent); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* ---------- 顶栏 ---------- */
+    .sitebar {
+      background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 300ms ease;
+    }
+    .sitebar.is-scrolled { border-bottom-color: var(--line); }
+
+    /* ---------- Hero ---------- */
+    .hero-name {
+      font-size: clamp(64px, 11vw, 128px);
+      line-height: 0.94;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+    }
+    .hero-role {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-tint);
+      flex: none;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 460px;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(78% 78% at 50% 50%, #000 22%, transparent 88%);
+      mask-image: radial-gradient(78% 78% at 50% 50%, #000 22%, transparent 88%);
+    }
+    @media (min-width: 1024px) {
+      .hero-visual { aspect-ratio: 1 / 1; }
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      will-change: transform;
+    }
+    .hero-blob--a {
+      width: 72%;
+      height: 72%;
+      left: 9%;
+      top: 8%;
+      background: radial-gradient(circle at 38% 38%, rgba(31, 77, 58, 0.88), rgba(31, 77, 58, 0) 72%);
+      animation: drift-a 18s ease-in-out infinite alternate;
+    }
+    .hero-blob--b {
+      width: 46%;
+      height: 46%;
+      right: 6%;
+      bottom: 8%;
+      background: radial-gradient(circle at 50% 50%, rgba(31, 77, 58, 0.42), rgba(31, 77, 58, 0) 72%);
+      animation: drift-b 22s ease-in-out infinite alternate;
+    }
+    .hero-ring {
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+    }
+    .hero-ring--a { inset: 13%; opacity: 0.55; }
+    .hero-ring--b { inset: 27%; opacity: 0.32; }
+    .dark .hero-blob--a {
+      background: radial-gradient(circle at 35% 35%, rgba(48, 110, 82, 0.85), rgba(31, 77, 58, 0) 70%);
+    }
+    .dark .hero-blob--b {
+      background: radial-gradient(circle at 50% 50%, rgba(48, 110, 82, 0.42), rgba(31, 77, 58, 0) 72%);
+    }
+    @keyframes drift-a {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(6%, 8%, 0) scale(1.08); }
+    }
+    @keyframes drift-b {
+      from { transform: translate3d(0, 0, 0) scale(1.05); }
+      to { transform: translate3d(-8%, -6%, 0) scale(0.95); }
+    }
+
+    /* ---------- 作品卡片 ---------- */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition:
+        transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        border-color 400ms ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--line-strong);
+    }
+
+    .cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      /* 16:10 为基准；同一行里更高的邻居会把多余高度交给封面，卡片内不留白 */
+      flex: 1 1 auto;
+    }
+
+    .cover-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .card:hover .cover-inner { transform: scale(1.03); }
+
+    .cover-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(58% 68% at 24% 20%, var(--cover-glow), transparent 72%),
+        radial-gradient(52% 62% at 88% 92%, var(--cover-tint), transparent 70%);
+    }
+    .cover-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--cover-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--cover-grid) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* 占位封面：之后把 .cover-inner 换成 <img class="h-full w-full object-cover"> 即可 */
+    .cover--studio { background: linear-gradient(140deg, #2C654B 0%, #1F4D3A 48%, #12301F 100%); --cover-grid: rgba(255, 255, 255, 0.08); --cover-glow: rgba(255, 255, 255, 0.16); --cover-tint: rgba(255, 255, 255, 0.10); }
+    .cover--jigsaw { background: linear-gradient(160deg, #F1EADC 0%, #E1D7C5 100%); }
+    .cover--tts    { background: linear-gradient(160deg, #E7EDE6 0%, #CFDAD1 100%); }
+    .cover--mfu    { background: linear-gradient(160deg, #EAE8E3 0%, #D6D3CB 100%); }
+    .cover--games  { background: linear-gradient(160deg, #F2E8DC 0%, #E2D3C0 100%); }
+
+    .dark .cover--jigsaw { background: linear-gradient(160deg, #302B22 0%, #1F1C17 100%); }
+    .dark .cover--tts    { background: linear-gradient(160deg, #222B25 0%, #171D19 100%); }
+    .dark .cover--mfu    { background: linear-gradient(160deg, #2A2927 0%, #1B1B19 100%); }
+    .dark .cover--games  { background: linear-gradient(160deg, #32291F 0%, #201A14 100%); }
+
+    .card-arrow {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      opacity: 0;
+      transform: translate(8px, -8px);
+      transition:
+        opacity 300ms ease,
+        transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .card:hover .card-arrow,
+    .card:focus-visible .card-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    /* 触屏没有 hover：箭头常驻 */
+    @media (hover: none) {
+      .card-arrow { opacity: 1; transform: none; }
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .tag--accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* ---------- 滚动淡入上移（用 translate 属性，避免覆盖卡片的 hover transform） ---------- */
+    .js .reveal {
+      opacity: 0;
+      translate: 0 16px;
+      transition:
+        opacity 400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        translate 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .js .reveal.is-in {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    /* ---------- 联系区块 ---------- */
+    .contact-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      transition: color 300ms ease, border-color 300ms ease, transform 300ms ease;
+    }
+    .social-btn:hover {
+      color: var(--accent-ink);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- 微信弹窗 ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background-color: rgba(17, 17, 17, 0.45);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .modal.is-open { display: grid; }
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      padding: 28px;
+      text-align: center;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ---------- 主题图标切换 ---------- */
+    .icon-sun { display: none; }
+    .dark .icon-sun { display: block; }
+    .dark .icon-moon { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; translate: none; transition: none; }
+      .card, .cover-inner, .card-arrow, .social-btn, .hero-blob { transition: none; animation: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent" id="top">
+
+  <!-- 顶栏 -->
+  <header class="sitebar sticky top-0 z-40" id="sitebar">
+    <div class="mx-auto flex h-14 max-w-[1180px] items-center justify-between px-5 sm:px-8">
+      <a href="#top" class="font-display text-[15px] font-semibold tracking-tight">Jack Xu</a>
+      <nav class="flex items-center gap-5 sm:gap-7" aria-label="主导航">
+        <a href="#works" class="text-[13px] text-ink-2 transition-colors duration-300 hover:text-ink">作品</a>
+        <a href="#contact" class="text-[13px] text-ink-2 transition-colors duration-300 hover:text-ink">联系</a>
+        <button type="button" id="theme-toggle" class="grid h-8 w-8 place-items-center rounded-full border border-line text-ink-2 transition-colors duration-300 hover:text-ink" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main class="solo-main">
-    <!-- 全部在线作品目录 -->
-    <section class="section-band" id="works" aria-label="全部在线作品目录">
-      <div class="works-index" id="works-all">
-        <div class="works-grid">
-          <a class="work-card" href="https://design.wanstar.work/ai-design/" target="_blank" rel="noreferrer">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.12.29</span>
-              <span class="work-badge is-green">AI 图像</span>
-            </div>
-            <h4 class="work-card-title">灵感 Studio · AI 图片创作工作台</h4>
-            <p class="work-card-desc">输入描述即可生成图片与视频，支持在参考图上框选坐标做智能改图、图层拆分与创作资产管理。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-green" aria-hidden="true"></span>Seedream · 坐标式改图</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="work-card" href="/jigsaw/">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.12.28</span>
-              <span class="work-badge is-amber">互动拼图</span>
-            </div>
-            <h4 class="work-card-title">云上拼图 · Jigsaw Atelier</h4>
-            <p class="work-card-desc">把热气球与金色田野的风景切成拼图，支持 6×6 至 12×12 四档难度、拖拽自动吸附与计时统计。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-amber" aria-hidden="true"></span>HTML5 Canvas · 四档难度</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="work-card" href="/mimo-tts/">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.03.19</span>
-              <span class="work-badge is-blue">AI 语音</span>
-            </div>
-            <h4 class="work-card-title">Xiaomi MiMo V2.5 语音合成实验室</h4>
-            <p class="work-card-desc">同一段文字、两种合成路径并排试听，点一下波形即可对比；支持预置音色、文本设计音色与音色复刻。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-blue" aria-hidden="true"></span>TTS · 双轨波形对比</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="work-card" href="/MFU230306/">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.03</span>
-              <span class="work-badge is-purple">3D 可视化</span>
-            </div>
-            <h4 class="work-card-title">MFU 人体筋膜与穴位 3D 检索平台</h4>
-            <p class="work-card-desc">基于 Three.js 渲染高精度肌肉模型，支持点击定位解剖数据与搜索穴位自动聚焦。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-purple" aria-hidden="true"></span>Three.js · 100+ 穴位库</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="work-card" href="/custom_pages/games.html">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.02.13</span>
-              <span class="work-badge">复古游戏</span>
-            </div>
-            <h4 class="work-card-title">小霸王网页游戏机</h4>
-            <p class="work-card-desc">在浏览器里重温经典红白机手感与复古小游戏合集，随时开玩。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-amber" aria-hidden="true"></span>HTML5 · 即开即玩</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
+  <main>
+    <!-- Hero -->
+    <section class="mx-auto max-w-[1180px] px-5 pt-10 pb-10 sm:px-8 sm:pt-16 sm:pb-14">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <h1 class="hero-name reveal font-display">Jack Xu</h1>
+          <p class="hero-role reveal mt-5 flex items-center gap-3 font-display" style="--reveal-delay: 60ms;">
+            <span class="dot" aria-hidden="true"></span>
+            <span>AI PM</span>
+          </p>
+          <p class="reveal mt-6 max-w-[30ch] text-[15px] leading-relaxed text-ink-2" style="--reveal-delay: 120ms;">
+            做 AI 产品，也做能直接打开玩的小作品。
+          </p>
+        </div>
+        <div class="reveal lg:col-span-5" style="--reveal-delay: 160ms;" aria-hidden="true">
+          <div class="hero-visual">
+            <div class="hero-blob hero-blob--a"></div>
+            <div class="hero-blob hero-blob--b"></div>
+            <div class="hero-ring hero-ring--a"></div>
+            <div class="hero-ring hero-ring--b"></div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- 作品：Bento Grid -->
+    <section id="works" class="mx-auto max-w-[1180px] px-5 pt-2 pb-16 sm:px-8 sm:pb-24" aria-label="作品">
+      <div class="mb-5 flex items-baseline justify-between sm:mb-6">
+        <h2 class="font-display text-[22px] font-semibold tracking-tight">作品</h2>
+        <span class="font-mono text-[12px] text-ink-3">05 / 2026</span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+
+        <!-- 主推：跨 2 列 2 行 -->
+        <a class="card card--featured reveal sm:col-span-2 lg:col-span-2 lg:row-span-2" style="--reveal-delay: 0ms;" href="https://design.wanstar.work/ai-design/" target="_blank" rel="noreferrer">
+          <div class="cover">
+            <!-- 封面占位：替换为 <img src="..." alt="" class="h-full w-full object-cover"> -->
+            <div class="cover-inner cover--studio"></div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="p-5 sm:p-7">
+            <div class="flex items-center gap-3">
+              <time class="font-mono text-[12px] text-ink-3" datetime="2026-12-29">2026.12.29</time>
+              <span class="tag tag--accent">AI 图像</span>
+            </div>
+            <h3 class="mt-3 font-display text-[20px] font-semibold leading-[1.3] tracking-tight sm:text-[26px] lg:text-[30px]">灵感 Studio · AI 图片创作工作台</h3>
+            <p class="mt-3 max-w-[46ch] text-[15px] leading-[1.7] text-ink-2">输入描述即可生成图片与视频，支持在参考图上框选坐标做智能改图、图层拆分与创作资产管理。</p>
+            <p class="mt-5 font-mono text-[12px] text-ink-3">Seedream · 坐标式改图 · 图层拆分</p>
+          </div>
+        </a>
+
+        <a class="card reveal" style="--reveal-delay: 60ms;" href="/jigsaw/">
+          <div class="cover">
+            <div class="cover-inner cover--jigsaw"></div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-3">
+              <time class="font-mono text-[12px] text-ink-3" datetime="2026-12-28">2026.12.28</time>
+              <span class="tag">互动拼图</span>
+            </div>
+            <h3 class="mt-3 font-display text-[18px] font-semibold leading-[1.35] tracking-tight">云上拼图 · Jigsaw Atelier</h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-ink-2">把风景切成拼图，四档难度、拖拽自动吸附并记录用时。</p>
+            <p class="mt-4 font-mono text-[12px] text-ink-3">HTML5 Canvas · 四档难度</p>
+          </div>
+        </a>
+
+        <a class="card reveal" style="--reveal-delay: 120ms;" href="/mimo-tts/">
+          <div class="cover">
+            <div class="cover-inner cover--tts"></div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-3">
+              <time class="font-mono text-[12px] text-ink-3" datetime="2026-03-19">2026.03.19</time>
+              <span class="tag">AI 语音</span>
+            </div>
+            <h3 class="mt-3 font-display text-[18px] font-semibold leading-[1.35] tracking-tight">Xiaomi MiMo V2.5 语音合成实验室</h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-ink-2">同一段文字、两种合成路径并排试听，点一下波形即可对比。</p>
+            <p class="mt-4 font-mono text-[12px] text-ink-3">TTS · 双轨波形对比</p>
+          </div>
+        </a>
+
+        <a class="card reveal" style="--reveal-delay: 180ms;" href="/MFU230306/">
+          <div class="cover">
+            <div class="cover-inner cover--mfu"></div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-3">
+              <time class="font-mono text-[12px] text-ink-3" datetime="2026-03">2026.03</time>
+              <span class="tag">3D 可视化</span>
+            </div>
+            <h3 class="mt-3 font-display text-[18px] font-semibold leading-[1.35] tracking-tight">MFU 人体筋膜与穴位 3D 检索平台</h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-ink-2">渲染高精度肌肉模型，点击定位解剖数据，搜索穴位自动聚焦。</p>
+            <p class="mt-4 font-mono text-[12px] text-ink-3">Three.js · 100+ 穴位库</p>
+          </div>
+        </a>
+
+        <a class="card reveal lg:col-span-2" style="--reveal-delay: 240ms;" href="/custom_pages/games.html">
+          <div class="cover">
+            <div class="cover-inner cover--games"></div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center gap-3">
+              <time class="font-mono text-[12px] text-ink-3" datetime="2026-02-13">2026.02.13</time>
+              <span class="tag">复古游戏</span>
+            </div>
+            <h3 class="mt-3 font-display text-[18px] font-semibold leading-[1.35] tracking-tight">小霸王网页游戏机</h3>
+            <p class="mt-2 text-[14px] leading-[1.65] text-ink-2">在浏览器里重温经典红白机手感与复古小游戏合集，随时开玩。</p>
+            <p class="mt-4 font-mono text-[12px] text-ink-3">HTML5 · 即开即玩</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="mx-auto max-w-[1180px] px-5 pb-10 sm:px-8 sm:pb-14" aria-label="联系方式">
+      <div class="contact-panel reveal px-6 py-12 sm:px-12 sm:py-20">
+        <h2 class="font-display text-[34px] font-semibold leading-[1.15] tracking-tight sm:text-[56px] lg:text-[68px]">一起做点有趣的东西</h2>
+        <p class="mt-5 max-w-[40ch] text-[15px] leading-relaxed text-ink-2 sm:text-[16px]">欢迎交流产品、AI 工具或任何有趣的想法。</p>
+
+        <nav class="mt-8 flex flex-wrap items-center gap-3" aria-label="社交账号">
+          <button type="button" class="social-btn" data-open-wechat aria-label="微信" title="微信">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.35 3.8C5.28 3.8 1.98 6.62 1.98 10.1c0 1.92 1.07 3.66 2.83 4.86l-.72 2.3 2.65-1.35c.83.24 1.72.38 2.64.38h.44a5.6 5.6 0 0 1-.19-1.44c0-3.27 2.97-5.9 6.66-5.9h.37C15.97 6.03 12.96 3.8 9.35 3.8ZM6.85 6.9a1.03 1.03 0 1 1 0 2.06 1.03 1.03 0 0 1 0-2.06Zm4.85 0a1.03 1.03 0 1 1 0 2.06 1.03 1.03 0 0 1 0-2.06Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M22.02 14.86c0-2.86-2.8-5.2-6.25-5.2s-6.25 2.34-6.25 5.2c0 2.87 2.8 5.2 6.25 5.2.69 0 1.36-.1 2-.27l2.2 1.11-.59-1.94c1.6-1 2.64-2.43 2.64-4.1Zm-8.35-1.63a.94.94 0 1 1 0 1.88.94.94 0 0 1 0-1.88Zm4.2 0a.94.94 0 1 1 0 1.88.94.94 0 0 1 0-1.88Z"/></svg>
+          </button>
+          <a class="social-btn" href="https://github.com/vinstar1" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a class="social-btn" href="mailto:jackxu11011@gmail.com" aria-label="发送邮件" title="Gmail">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.6 7 8.4 6.2L20.4 7"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.xiaohongshu.com/user/profile/5c130a9500000000060082de?m_source=pinpai" target="_blank" rel="noreferrer" aria-label="小红书" title="小红书">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="14.3" text-anchor="middle" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="5.2" font-weight="500" fill="currentColor">小红书</text></svg>
+          </a>
+          <a class="social-btn" href="https://www.woshipm.com/u/168852" target="_blank" rel="noreferrer" aria-label="人人都是产品经理" title="人人都是产品经理">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 8.5 8 2.9l4.2 3.4v3.9L8 7.2v9.2l-5.4 4.7Z"/><path d="M21.4 8.5 16 2.9l-4.2 3.4v3.9L16 7.2v9.2l5.4 4.7Z" opacity="0.55"/></svg>
+          </a>
+        </nav>
+
+        <div class="mt-10 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <a href="mailto:jackxu11011@gmail.com" class="font-mono text-[13px] text-ink-2 transition-colors duration-300 hover:text-accent-ink">jackxu11011@gmail.com</a>
+          <span class="font-mono text-[12px] text-ink-3">© 2026 Jack Xu · 创新研习社</span>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 底部联系菜单条 -->
-  <footer class="contact-bar" id="contact" aria-label="联系方式">
-    <div class="contact-bar__inner">
-      <div class="contact-bar__text">
-        <span class="contact-bar__label">联系</span>
-        <span class="contact-bar__say">欢迎交流产品、AI 工具或任何有趣的想法。</span>
-      </div>
-      <nav class="social-links" aria-label="联系方式">
-        <button type="button" class="social-link" data-open-wechat aria-label="微信" title="微信"><img src="/assets/icons/social/wechat.svg" alt="" width="20" height="20"></button>
-        <a class="social-link" href="https://github.com/vinstar1" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><img src="/assets/icons/social/github.svg" alt="" width="19" height="19"></a>
-        <a class="social-link" href="mailto:jackxu11011@gmail.com" aria-label="Gmail：发送邮件" title="Gmail"><img src="/assets/icons/social/gmail.svg" alt="" width="21" height="21"></a>
-        <a class="social-link" href="https://www.xiaohongshu.com/user/profile/5c130a9500000000060082de?m_source=pinpai" target="_blank" rel="noreferrer" aria-label="小红书" title="小红书"><img src="/assets/icons/social/xiaohongshu.svg" alt="" width="19" height="19"></a>
-        <a class="social-link" href="https://www.woshipm.com/u/168852" target="_blank" rel="noreferrer" aria-label="人人都是产品经理" title="人人都是产品经理"><img src="/assets/icons/social/woshipm.svg" alt="" width="20" height="20"></a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- WeChat QR Modal -->
-  <div class="modal-backdrop" id="wechat-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title">
+  <!-- 微信二维码弹窗 -->
+  <div class="modal" id="wechat-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close-wechat aria-label="关闭弹窗">✕</button>
-      <h3 class="modal-title" id="wechat-modal-title">微信扫码联系</h3>
-      <p class="modal-sub">欢迎交流产品思考、AI 工具实验或合作想法</p>
-      <img class="modal-qr" src="/img/wechat_qr.png" alt="创新研习社微信二维码">
-      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-3);">创新研习社 · vinstar1</div>
+      <button type="button" class="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-ink-3 transition-colors duration-300 hover:text-ink" data-close-wechat aria-label="关闭弹窗">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <h3 class="font-display text-[18px] font-semibold" id="wechat-modal-title">微信扫码联系</h3>
+      <p class="mt-2 text-[13px] text-ink-2">欢迎交流产品思考、AI 工具实验或合作想法</p>
+      <img class="mx-auto mt-5 w-full max-w-[220px] rounded-[10px] border border-line" src="/img/wechat_qr.png" alt="创新研习社微信二维码">
+      <div class="mt-4 font-mono text-[12px] text-ink-3">创新研习社 · vinstar1</div>
     </div>
   </div>
 
-  <script src="/assets/js/editorial.js"></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* 主题切换 */
+      var toggle = document.getElementById('theme-toggle');
+      var metaTheme = document.getElementById('meta-theme-color');
+      function syncMeta() {
+        if (metaTheme) metaTheme.setAttribute('content', root.classList.contains('dark') ? '#0D0D0C' : '#FAF8F5');
+      }
+      syncMeta();
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var isDark = root.classList.toggle('dark');
+          try { localStorage.setItem('jx-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncMeta();
+        });
+      }
+
+      /* 顶栏滚动描边 */
+      var bar = document.getElementById('sitebar');
+      function onScroll() {
+        if (bar) bar.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* 滚动淡入上移 */
+      var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* 微信弹窗 */
+      var modal = document.getElementById('wechat-modal');
+      var openers = document.querySelectorAll('[data-open-wechat]');
+      var lastFocused = null;
+
+      function openModal() {
+        if (!modal) return;
+        lastFocused = document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var closeBtn = modal.querySelector('[data-close-wechat]');
+        if (closeBtn) closeBtn.focus();
+      }
+      function closeModal() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      openers.forEach(function (btn) { btn.addEventListener('click', openModal); });
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+        modal.querySelectorAll('[data-close-wechat]').forEach(function (btn) {
+          btn.addEventListener('click', closeModal);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
