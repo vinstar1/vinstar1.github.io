@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>创新研习社 — 个人作品与思考集</title>
-  <meta name="description" content="创新研习社（vinstar1）的个人博客与作品展示页：汇集 AI 交互实验工具、3D 可视化应用，以及 B 端产品、零售数字化与数据分析的深度思考文章。">
+  <meta name="description" content="创新研习社（vinstar1）的个人博客与作品展示页：汇集可直接在线体验的 AI 与交互式小作品。">
   <meta name="author" content="创新研习社">
   <meta name="theme-color" content="#faf9f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="创新研习社 — 个人作品与思考集">
-  <meta property="og:description" content="AI 交互实验工具、3D 可视化应用，以及产品、零售数字化与数据分析思考。">
+  <meta property="og:description" content="在线交互作品目录与联系方式。">
   <meta property="og:image" content="/img/237935975.jpeg">
   <link rel="icon" href="/img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,141 +19,13 @@
 </head>
 <body>
 
-  <!-- Sticky Minimalist Header -->
-  <header class="sitebar" id="sitebar">
-    <div class="sh-row">
-      <a class="sh-brand" href="#overview" aria-label="创新研习社首页">
-        <span>创新研习社</span>
-      </a>
-      <nav class="sh-nav" aria-label="主导航">
-        <a href="#overview" class="is-active">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
-          <span>概览</span>
-        </a>
-        <a href="#works">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>作品</span>
-        </a>
-        <a href="#writing">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4.5"/></svg>
-          <span>文章</span>
-        </a>
-        <a href="#contact">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-          <span>联系</span>
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero — Full-Viewport Editorial Statement Wall -->
-    <section class="hero-wall" id="overview" aria-label="个人宣言">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="hero-stage">
-        <div class="hero-eyebrow">
-          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>个人作品展示与写作归档 · vinstar1.github.io</span>
-        </div>
-
-        <blockquote class="hero-quote" id="hero-quote">
-          “复盘是把零散经验沉淀为可迁移方法论的唯一路径，而亲手做出工具，是验证思考最好的方式。”
-        </blockquote>
-        <div class="hero-attr" id="hero-attr">创新研习社 · 产品实践与 AI 工具实验</div>
-
-        <div class="hero-quick-links">
-          <a class="hero-pill" href="#works">探索 6 个交互作品 ↓</a>
-          <a class="hero-pill" href="#writing">阅读 9 篇深度文章 ↓</a>
-          <button type="button" class="hero-pill" data-open-wechat>微信联系</button>
-        </div>
-      </div>
-
-      <div class="hero-bottom">
-        <div class="hero-meta-left">EST. 2017 — 2026 · SHANGHAI / REMOTE</div>
-
-        <a class="hero-scroll-btn" href="#works" aria-label="向下滚动浏览作品">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 5v14M6 13l6 6 6-6"/>
-          </svg>
-        </a>
-
-        <div class="hero-pager">
-          <button type="button" class="fuse-btn" id="hero-pause" aria-label="暂停轮播">
-            <svg class="fuse-ring" viewBox="0 0 32 32" aria-hidden="true">
-              <circle class="fuse-track" cx="16" cy="16" r="14"/>
-              <circle class="fuse-progress" id="fuse-progress" cx="16" cy="16" r="14"/>
-            </svg>
-            <svg class="fuse-icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-              <rect x="12.5" y="11" width="2.2" height="10" rx="1" fill="currentColor"></rect>
-              <rect x="17.3" y="11" width="2.2" height="10" rx="1" fill="currentColor"></rect>
-            </svg>
-          </button>
-          <button type="button" class="pager-arrow" id="hero-prev" aria-label="上一句">&lsaquo;</button>
-          <span id="hero-counter">1 / 5</span>
-          <button type="button" class="pager-arrow" id="hero-next" aria-label="下一句">&rsaquo;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 01: Selected Interactive Works -->
-    <section class="section-band" id="works">
-      <div class="find">
-        <div class="find-copy">
-          <div class="sec-num">01</div>
-          <h2>把好奇心做成可交互的小工具与实验室。</h2>
-
-          <!-- Stacked Card Deck -->
-          <div class="deck-wrap" id="works-deck">
-            <div class="deck">
-              <figure class="deck-card" tabindex="0" role="group" aria-label="精选作品卡片，点击切换下一项">
-                <div>
-                  <div class="deck-card-tag">
-                    <span class="deck-dot-accent" data-deck-accent aria-hidden="true"></span>
-                    <span data-deck-tag>2026 · AI 内容工具</span>
-                  </div>
-                  <h3 class="deck-quote" data-deck-quote style="margin-top: 14px;">小红书爆款封面生成引擎</h3>
-                  <p class="deck-sub" data-deck-sub>面向内容创作者的视觉封面工作台，一键切换多种编辑风格排版与配色，实时导出高清封面图。</p>
-                </div>
-                <div class="deck-foot">
-                  <span data-deck-meta>HTML5 Canvas · 即开即用</span>
-                  <a class="deck-link" data-deck-link href="/custom_pages/rednote.html">打开工具 ↗</a>
-                </div>
-              </figure>
-            </div>
-            <div class="deck-controls">
-              <button type="button" class="pager-arrow" data-deck-prev aria-label="上一个作品">&lsaquo;</button>
-              <div class="deck-dots"></div>
-              <button type="button" class="pager-arrow" data-deck-next aria-label="下一个作品">&rsaquo;</button>
-            </div>
-          </div>
-
-          <p class="find-lede">
-            在产品规划与业务落地之外，我习惯用代码快速验证想法——从多模态大模型评测、语音合成对比实验室，到 3D 人体筋膜检索、复古网页游戏机与云上拼图。
-          </p>
-
-          <div class="rm-links">
-            <a class="rm-link" href="#works-all">浏览全部 6 个作品 ↓</a>
-            <a class="rm-link" href="https://github.com/vinstar1" target="_blank" rel="noopener">GitHub 源码主页 ↗</a>
-          </div>
-        </div>
-
-        <div class="find-ill">
-          <div class="ill-frame">
-            <canvas class="ill-canvas" id="works-canvas" aria-label="交互作品点阵分布图"></canvas>
-            <div class="ill-caption">
-              <span>FIG 01 · INTERACTIVE LABS</span>
-              <span>2025 — 2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Complete Works Index -->
+  <main class="solo-main">
+    <!-- 全部在线作品目录 -->
+    <section class="section-band" id="works" aria-label="全部在线作品目录">
       <div class="works-index" id="works-all">
         <div class="sub-kicker">
           <h3>全部在线作品目录</h3>
-          <span>06 LIVE PROJECTS</span>
+          <span>04 LIVE PROJECTS</span>
         </div>
 
         <div class="works-grid">
@@ -166,19 +38,6 @@
             <p class="work-card-desc">把热气球与金色田野的风景切成拼图，支持 6×6 至 12×12 四档难度、拖拽自动吸附与计时统计。</p>
             <div class="work-card-foot">
               <span class="work-card-meta-line"><span class="work-dot is-amber" aria-hidden="true"></span>HTML5 Canvas · 四档难度</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="work-card" href="/custom_pages/rednote.html">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.03.30</span>
-              <span class="work-badge is-green">内容工具</span>
-            </div>
-            <h4 class="work-card-title">小红书爆款封面生成引擎</h4>
-            <p class="work-card-desc">多风格封面模板、实时排版微调与高清一键导出，为自媒体创作提效。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-green" aria-hidden="true"></span>HTML5 Canvas · 即开即用</span>
               <span class="work-card-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
@@ -221,68 +80,14 @@
               <span class="work-card-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
-
-          <a class="work-card" href="/custom_pages/Multimodal%20Arena.html">
-            <div class="work-card-meta">
-              <span class="work-card-date">2026.01.01</span>
-              <span class="work-badge is-blue">模型评测</span>
-            </div>
-            <h4 class="work-card-title">Multimodal Arena 多模态对比台</h4>
-            <p class="work-card-desc">上传图片、视频或 PDF，使用统一 Prompt 并排对比 Qwen、OpenAI 等多模态模型效果。</p>
-            <div class="work-card-foot">
-              <span class="work-card-meta-line"><span class="work-dot is-blue" aria-hidden="true"></span>Vision · Video · PDF</span>
-              <span class="work-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- Section 02: Essays & Writing Archive (Flipped 2-Column Editorial Layout) -->
-    <section class="section-band" id="writing">
-      <div class="find find--flip">
-        <div class="find-copy">
-          <div class="sec-num">02</div>
-          <h2>过往文章：B 端产品、零售数字化与数据分析复盘。</h2>
-          <p class="find-lede">
-            从 2017 年至今，我在「人人都是产品经理」专栏陆续沉淀了 9 篇深度长文，累计超过 27,700 字，记录从产品新人到牵头复杂 SCRM 定制化项目与零售数字化升级的一线思考。
-          </p>
-          <p class="find-muted">
-            所有文章均已重新排版为无干扰的暖纸阅读体验，点击任意标题即可在本站直接阅读完整正文，亦可跳转至原文专栏页面。
-          </p>
-          <div class="rm-links">
-            <a class="rm-link" href="https://www.woshipm.com/u/168852" target="_blank" rel="noopener">访问人人都是产品经理作者主页 ↗</a>
-          </div>
-        </div>
-
-        <div class="find-ill">
-          <div class="ill-frame">
-            <canvas class="ill-canvas" id="writing-canvas" aria-label="2017至2024年写作字数分布图"></canvas>
-            <div class="ill-caption">
-              <span>FIG 02 · WRITING ARCHIVE</span>
-              <span>9 ESSAYS · 27.7K WORDS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filterable Article Archive -->
-      <div style="margin-top: var(--stack-l);">
-        <div class="sub-kicker">
-          <h3>文章归档</h3>
-          <span>按分类筛选</span>
-        </div>
-        <div class="filter-pills" id="article-filters" role="tablist" aria-label="文章分类筛选"></div>
-        <div class="article-list" id="article-list" aria-live="polite">
-          <p style="padding: 24px 0; color: var(--ink-3);">正在载入文章目录…</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: Contact CTA Band -->
-    <section class="cta-band" id="contact">
+    <!-- 联系方式 -->
+    <section class="cta-band" id="contact" aria-label="联系方式">
       <div class="cta-inner">
-        <div class="sec-num" style="margin-bottom: 14px;">03</div>
+        <div class="sec-num" style="margin-bottom: 14px;">02</div>
         <h2>欢迎交流产品、AI 工具或任何有趣的想法。</h2>
         <nav class="social-links" aria-label="联系方式">
           <button type="button" class="social-link" data-open-wechat aria-label="微信" title="微信"><img src="/assets/icons/social/wechat.svg" alt="" width="20" height="20"></button>
@@ -294,44 +99,6 @@
       </div>
     </section>
   </main>
-
-  <!-- High-Contrast Dark Global Footer -->
-  <footer class="www-dark">
-    <div class="dark-grid">
-      <div>
-        <div class="dark-brand">创新研习社 · VINSTAR1</div>
-        <p class="dark-desc">
-          个人作品展示页与写作归档。收录 AI 交互实验、3D 可视化应用，以及 2017—2024 年间撰写的产品复盘与数据分析长文。
-        </p>
-      </div>
-      <div class="dark-col">
-        <h4>在线作品</h4>
-        <ul>
-          <li><a href="/jigsaw/">云上拼图 · Jigsaw Atelier</a></li>
-          <li><a href="/custom_pages/rednote.html">小红书爆款封面生成引擎</a></li>
-          <li><a href="/2026/03/19/2026-03-19-xiaomi-mimo-tts-studio/">Xiaomi MiMo V2.5 语音实验室</a></li>
-          <li><a href="/MFU230306/">MFU 3D 筋膜与穴位检索平台</a></li>
-          <li><a href="/custom_pages/games.html">小霸王网页游戏机</a></li>
-          <li><a href="/custom_pages/Multimodal%20Arena.html">Multimodal Arena 模型对比</a></li>
-        </ul>
-      </div>
-      <div class="dark-col">
-        <h4>联系方式与专栏</h4>
-        <ul>
-          <li><button type="button" data-open-wechat>微信二维码（点击查看）</button></li>
-          <li><a href="mailto:jackxu11011@gmail.com">Gmail · jackxu11011@gmail.com</a></li>
-          <li><a href="https://www.xiaohongshu.com/user/profile/5c130a9500000000060082de?m_source=pinpai" target="_blank" rel="noopener">小红书主页</a></li>
-          <li><a href="https://github.com/vinstar1" target="_blank" rel="noopener">GitHub (@vinstar1)</a></li>
-          <li><a href="https://www.woshipm.com/u/168852" target="_blank" rel="noopener">人人都是产品经理专栏</a></li>
-          <li><a href="#overview">回到页面顶部 ↑</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="dark-bottom">
-      <span>© 2025 — 2026 创新研习社 (vinstar1). All rights reserved.</span>
-      <span>Hosted on GitHub Pages · vinstar1.github.io</span>
-    </div>
-  </footer>
 
   <!-- WeChat QR Modal -->
   <div class="modal-backdrop" id="wechat-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title">

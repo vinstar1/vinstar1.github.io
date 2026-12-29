@@ -728,9 +728,13 @@ img {
 
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin-top: 24px;
+}
+
+.solo-main .works-index {
+  margin-top: 0;
 }
 
 .work-card {
@@ -1589,6 +1593,12 @@ img {
 /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
+
+@media (max-width: 1180px) {
+  .works-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 980px) {
   .find,
