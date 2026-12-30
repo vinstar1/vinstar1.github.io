@@ -932,11 +932,6 @@
 
         <div class="mx-1 h-4 w-[1px] bg-line" aria-hidden="true"></div>
 
-        <button type="button" data-open-wechat class="hidden md:inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[12px] font-medium text-ink-2 transition-colors hover:border-line-strong hover:text-ink">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Available</span>
-        </button>
-
         <button type="button" id="theme-toggle" class="grid h-8 w-8 place-items-center rounded-full border border-line text-ink-2 transition-colors duration-200 hover:border-line-strong hover:text-ink" aria-label="切换深浅色模式" title="切换深浅色模式">
           <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -947,26 +942,11 @@
 
   <main>
     <!-- V2.0 巨幕海报级 Hero + Canvas 3D 晶格粒子舞台 -->
-    <section class="mx-auto max-w-[1220px] px-5 pt-7 pb-14 sm:px-8 sm:pt-10 sm:pb-20 lg:flex lg:min-h-[calc(100vh-68px)] lg:flex-col lg:justify-between lg:pt-9 lg:pb-24" aria-label="个人简介">
-      <!-- 顶部四角编辑式微坐标条 -->
-      <div class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5 lg:mb-8">
-        <span class="micro-label flex items-center gap-2">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-ink"></span>
-          <span>PORTFOLIO EDITION // 2026</span>
-        </span>
-        <span class="micro-label hidden md:inline">AI PRODUCT ARCHITECTURE · MULTIMODAL · INTERACTIVE WEB</span>
-        <span class="micro-label">INDEX [01 — 05]</span>
-      </div>
-
-      <div class="grid items-center gap-9 lg:my-auto lg:grid-cols-12 lg:gap-10">
+    <section class="mx-auto max-w-[1220px] px-5 pt-7 pb-14 sm:px-8 sm:pt-10 sm:pb-20 lg:flex lg:min-h-[calc(100vh-68px)] lg:flex-col lg:justify-center lg:pt-9 lg:pb-24" aria-label="个人简介">
+      <div class="grid items-center gap-9 lg:grid-cols-12 lg:gap-10">
         <!-- 左侧：先锋巨幕排版与双胶囊行动组 -->
         <div class="min-w-0 lg:col-span-6">
-          <div class="reveal inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 backdrop-blur">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span class="font-mono text-[11px] font-medium tracking-wide text-ink-2">AI PM · 创新研习社 · CREATIVE BUILDER</span>
-          </div>
-
-          <h1 class="hero-name reveal mt-5 font-display text-ink" style="--reveal-delay: 50ms;">JACK XU</h1>
+          <h1 class="hero-name reveal font-display text-ink" style="--reveal-delay: 50ms;">JACK XU</h1>
 
           <p class="hero-subheadline reveal mt-5 font-display text-ink" style="--reveal-delay: 100ms;">
             把前沿 AI 与奇思妙想，<br>
@@ -987,25 +967,9 @@
               <span>微信交流</span>
             </button>
           </div>
-
-          <!-- 底部三栏微指标 -->
-          <div class="reveal mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6" style="--reveal-delay: 250ms;">
-            <div>
-              <div class="font-display text-[20px] font-bold tracking-tight text-ink">05</div>
-              <div class="micro-label mt-0.5">LIVE WORKS</div>
-            </div>
-            <div>
-              <div class="font-display text-[20px] font-bold tracking-tight text-ink">AI + 3D</div>
-              <div class="micro-label mt-0.5">MULTIMODAL LAB</div>
-            </div>
-            <div>
-              <div class="font-display text-[20px] font-bold tracking-tight text-ink">100%</div>
-              <div class="micro-label mt-0.5">PLAYABLE WEB</div>
-            </div>
-          </div>
         </div>
 
-        <!-- 右侧：深空 3D 晶格粒子球体 + 悬浮毛玻璃节点 -->
+        <!-- 右侧：深空 3D 晶格粒子球体 -->
         <div class="reveal min-w-0 lg:col-span-6" style="--reveal-delay: 140ms;">
           <div class="hero-stage" id="hero-stage">
             <div class="stage-ripples" aria-hidden="true">
@@ -1013,31 +977,6 @@
             </div>
 
             <canvas id="hero-particle-canvas" aria-label="交互式 3D AI 晶格粒子视觉舞台"></canvas>
-
-            <!-- 环绕毛玻璃能力浮窗 -->
-            <div class="stage-node stage-node--tl">
-              <span class="stage-node-dot"></span>
-              <div>
-                <div class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-indigo-200/75">Generative Vision</div>
-                <div class="text-[12px] font-medium leading-tight text-white">灵感 Studio · 坐标改图</div>
-              </div>
-            </div>
-
-            <div class="stage-node stage-node--tr hidden sm:flex">
-              <span class="stage-node-dot"></span>
-              <div>
-                <div class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-indigo-200/75">Neural Audio</div>
-                <div class="text-[12px] font-medium leading-tight text-white">MiMo V2.5 · 双轨波形</div>
-              </div>
-            </div>
-
-            <div class="stage-node stage-node--bl">
-              <span class="stage-node-dot"></span>
-              <div>
-                <div class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-indigo-200/75">Spatial &amp; Play</div>
-                <div class="text-[12px] font-medium leading-tight text-white">Three.js 解剖 · 互动实验</div>
-              </div>
-            </div>
 
             <div class="pointer-events-none absolute bottom-5 right-5 z-[3] hidden sm:flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur">
               <span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
@@ -1287,13 +1226,6 @@
         </a>
       </nav>
     </div>
-
-    <div class="mt-9 flex flex-col gap-2 text-[12.5px] text-ink-3 sm:mt-11 sm:flex-row sm:items-center sm:justify-between">
-      <span>© 2026 Jack Xu · 创新研习社</span>
-      <button type="button" id="copy-email-btn" data-email="jackxu11011@gmail.com" class="self-start font-mono text-[12px] text-ink-3 transition-colors hover:text-ink sm:self-auto" title="点击复制邮箱地址">
-        <span id="copy-email-label">jackxu11011@gmail.com</span>
-      </button>
-    </div>
   </footer>
 
   <!-- 左下角悬浮个人状态卡（复刻参考截图 Available for new projects） -->
@@ -1331,10 +1263,6 @@
       <p class="mt-1.5 text-[13px] text-ink-2">欢迎交流产品思考、AI 工具实验或合作想法</p>
       <div class="mx-auto mt-5 w-full max-w-[224px] rounded-[16px] border border-line bg-white p-2.5 shadow-sm">
         <img class="w-full rounded-[10px]" src="/img/wechat_qr.png" alt="创新研习社微信二维码">
-      </div>
-      <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-[11.5px] text-ink-3">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>创新研习社 · vinstar1</span>
       </div>
     </div>
   </div>
@@ -1679,7 +1607,7 @@
         });
       });
 
-      /* V4.0 作品卡鼠标跟随追光坐标计算 + 邮箱一键复制反馈 */
+      /* V4.0 作品卡鼠标跟随追光坐标计算 */
       workCards.forEach(function (card) {
         card.addEventListener('pointermove', function (e) {
           var rect = card.getBoundingClientRect();
@@ -1687,29 +1615,6 @@
           card.style.setProperty('--spot-y', (e.clientY - rect.top) + 'px');
         }, { passive: true });
       });
-
-      var copyBtn = document.getElementById('copy-email-btn');
-      var copyLabel = document.getElementById('copy-email-label');
-      var copyTimer = null;
-      if (copyBtn && copyLabel) {
-        copyBtn.addEventListener('click', function () {
-          var email = copyBtn.getAttribute('data-email') || 'jackxu11011@gmail.com';
-          function showCopied() {
-            copyLabel.textContent = '已复制邮箱地址 ✓';
-            clearTimeout(copyTimer);
-            copyTimer = setTimeout(function () {
-              copyLabel.textContent = email;
-            }, 2200);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(showCopied).catch(function () {
-              window.location.href = 'mailto:' + email;
-            });
-          } else {
-            window.location.href = 'mailto:' + email;
-          }
-        });
-      }
 
       /* 微信弹窗 */
       var modal = document.getElementById('wechat-modal');
